@@ -1,0 +1,146 @@
+.navbar {
+    background-color: var(--azul-pizarra);
+    border-top: 4px solid var(--rojo-retro);
+    border-bottom: 5px solid var(--amarillo-mostaza);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--crema-vintage);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.brand:hover .brand-logo {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--amarillo-mostaza);
+    letter-spacing: 1px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 0px var(--borde-oscuro);
+}
+
+.brand-subtitle {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--crema-vintage);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--crema-vintage);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 6px 0;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: var(--amarillo-mostaza);
+    border-radius: 2px;
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--amarillo-mostaza);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.btn-order {
+    background-color: var(--rojo-retro);
+    color: var(--crema-vintage);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: 2px solid var(--crema-vintage);
+    box-shadow: 0 3px 0 var(--borde-oscuro);
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.btn-order:hover {
+    background-color: var(--amarillo-mostaza);
+    color: var(--borde-oscuro);
+    border-color: var(--borde-oscuro);
+    transform: translateY(-2px);
+}
+
+.btn-order:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--borde-oscuro);
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .brand-title {
+        font-size: 1.35rem;
+    }
+
+    .brand-logo {
+        width: 54px;
+        height: 54px;
+    }
+}

@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FNAF Pizzería | Recetas Tradicionales</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
     <header class="navbar">
@@ -36,5 +40,50 @@
         </div>
     </header>
 
+
+<main>
+    <section class="slider">
+
+        <!-- Botones de navegación -->
+        <button class="prev" id="prev">&#10094;</button>
+        <button class="next" id="next">&#10095;</button>
+
+        <!-- Slide 1 -->
+        <div class="slide slide1">
+            <img src="img/napolitana.png" alt="Pizza napolitana">
+
+            <div class="contenido a">
+                <h1>Disfruta de Nuestra Napolitana</h1>
+                <p>
+                    Originaria de Nápoles, Italia, la pizza napolitana
+                    se distingue por su masa delgada y suave en el centro.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide slide2">
+            <img src="img/margarita.png" alt="Pizza de la casa">
+
+            <div class="contenido b">
+                <h1>La mejor pizza</h1>
+                <p>El sabor que mereces.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide slide3">
+            <img src="img/4quesos.png" alt="Pasta italiana">
+
+            <div class="contenido c">
+                <h1>Una pasta increíble</h1>
+                <p>Disfruta cada bocado.</p>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script src="js/index.js"></script>
 </body>
 </html>
