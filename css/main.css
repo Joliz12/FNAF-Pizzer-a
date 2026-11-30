@@ -36,6 +36,18 @@
     box-sizing: border-box;
 }
 
+.contenido.a {
+    background-color:var(--amarillo-mostaza);
+}
+
+.contenido.b {
+    background-color:var(--rojo-retro);
+}
+
+.contenido.c {
+    background-color: green;
+}
+
 .prev, .next {
     position: absolute;
     top: 50%;
@@ -73,7 +85,10 @@
         width: 100%;
     }
 
-    .contenido {
+    .contenido,
+    .contenido.a,
+    .contenido.b,
+    .contenido.c {
         position: absolute;
         top: 0;
         left: 0;
