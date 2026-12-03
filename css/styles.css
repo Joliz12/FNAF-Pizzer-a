@@ -1,6 +1,7 @@
 /* Pagina principal */
 @import url("../css/header.css");
-@import url("../css/main.css");
+@import url("../css/slider.css");
+@import url("../css/tarjetas.css");
 
 :root {
     --azul-pizarra: #1f4e68;

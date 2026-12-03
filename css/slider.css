@@ -13,14 +13,12 @@
     display: none;
 }
 
-/* Imagen */
 .slide img {
     width: 55%;
     height: 100%;
     object-fit: cover;
 }
 
-/* Contenido de texto */
 .contenido {
     width: 45%;
     background-color: #1a1a1a;
