@@ -1,7 +1,14 @@
 /* Pagina principal */
-@import url("../css/header.css");
-@import url("../css/slider.css");
-@import url("../css/tarjetas.css");
+@import url("../css/home/header.css");
+@import url("../css/home/slider.css");
+@import url("../css/home/tarjetas.css");
+@import url(../css/home/historia.css);
+@import url(../css/home/footer.css);
+@import url(../css/home/resenas.css);
+
+/* menu */
+@import url(../css/menu/menu.css);
+@import url(../css/menu/modal-menu.css);
 
 :root {
     --azul-pizarra: #1f4e68;
@@ -24,3 +31,6 @@ body {
     font-family: 'Montserrat', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}

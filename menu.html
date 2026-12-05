@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNAF Pizzería | Recetas Tradicionales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="brand">
+                <img src="img/favicon.png" alt="Logo FNAF Pizzería" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">FNAF PIZZERÍA</span>
+                    <span class="brand-subtitle">Recetas Tradicionales</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- BANNER CABECERA DEL MENÚ -->
+    <section class="menu-hero">
+        <span class="subtitulo-retro">Recetas Tradicionales</span>
+        <h1>Nuestro Menú Completo</h1>
+        <p>Masa madre fermentada por 48 horas, ingredientes frescos y el toque artesanal de la casa.</p>
+
+        <!-- Botones de filtro por categoría -->
+        <div class="filtros-menu">
+            <button class="btn-filtro active" data-categoria="todas">Todo el Menú</button>
+            <button class="btn-filtro" data-categoria="pizzas">Pizzas Artesanales</button>
+            <button class="btn-filtro" data-categoria="pastas">Pastas Caseras</button>
+            <button class="btn-filtro" data-categoria="bebidas">Bebidas y Postres</button>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO DE PLATOS -->
+    <main class="menu-catalogo">
+        <div class="menu-grid">
+
+            <!-- PIZZAS -->
+            <article class="menu-item" data-categoria="pizzas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429282/photo-1574071318508-1cdbab80d002.avif"
+                        alt="Margherita Clásica">
+                    <span class="precio-badge">$28.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Margherita Clásica</h3>
+                    <p>Salsa de tomates San Marzano, mozzarella fior di latte, albahaca fresca y aceite de oliva extra
+                        virgen.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="pizzas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796426017/photo-1513104890138-7c749659a591.avif"
+                        alt="Prosciutto e Rucola">
+                    <span class="precio-badge">$36.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Prosciutto e Rucola</h3>
+                    <p>Base de pomodoro y mozzarella cubierta con jamón serrano curado, rúgula fresca y láminas de
+                        parmesano.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="pizzas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429463/photo-1628840042765-356cda07504e.avif"
+                        alt="Diavola Artesanal">
+                    <span class="precio-badge">$34.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Diavola Artesanal</h3>
+                    <p>Salami picante madurado, mozzarella fundida, aceitunas negras y un toque de miel picante de la
+                        casa.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="pizzas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429520/photo-1565299624946-b28f40a0ae38.avif"
+                        alt="Quattro Formaggi">
+                    <span class="precio-badge">$35.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Quattro Formaggi</h3>
+                    <p>Fusión cremosa de mozzarella, gorgonzola dulce, parmesano reggiano y provolone ahumado con
+                        pimienta negra.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="pizzas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429481/photo-1571407970349-bc81e7e96d47.avif"
+                        alt="Funghi e Tartufo">
+                    <span class="precio-badge">$38.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Funghi e Tartufo</h3>
+                    <p>Champiñones portobello salteados, crema suave de trufa negra, mozzarella y tomillo fresco.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="pizzas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429575/photo-1593560708920-61dd98c46a4e.avif"
+                        alt="Capricciosa Tradicional">
+                    <span class="precio-badge">$35.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Capricciosa Tradicional</h3>
+                    <p>Jamón cocido artesanal, corazones de alcachofa, champiñones frescos, aceitunas y salsa de tomate
+                        casera.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <!-- PASTAS -->
+            <article class="menu-item" data-categoria="pastas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429607/photo-1621996346565-e3dbc646d9a9.avif"
+                        alt="Fettuccine Alfredo con Pollo">
+                    <span class="precio-badge">$30.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Fettuccine Alfredo</h3>
+                    <p>Pasta fresca bañada en salsa cremosa de queso parmesano envejecido, mantequilla aromática y
+                        pechuga a la plancha.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="pastas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429633/photo-1551183053-bf91a1d81141.avif"
+                        alt="Spaghetti Bolognesa de la Nonna">
+                    <span class="precio-badge">$29.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Spaghetti Bolognesa</h3>
+                    <p>Ragú tradicional cocinado a fuego lento durante 4 horas con carne seleccionada, vino tinto y
+                        hierbas italianas.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <!-- BEBIDAS Y POSTRES -->
+            <article class="menu-item" data-categoria="bebidas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429648/photo-1513558161293-cdaf765ed2fd.avif"
+                        alt="Limonada Cerezada">
+                    <span class="precio-badge">$9.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Limonada Cerezada Natural</h3>
+                    <p>Refrescante mezcla de limón recién exprimido con sirope artesanal de cerezas y hielo frappé.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="bebidas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429663/photo-1571877227200-a0d98ea607e9.avif"
+                        alt="Tiramisú Artesanal">
+                    <span class="precio-badge">$14.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Tiramisú Tradicional</h3>
+                    <p>Bizcochos bañados en café espresso, crema suave de queso mascarpone y cacao amargo espolvoreado.
+                    </p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+    <!-- FOOTER (Mismo cierre con tu nombre) -->
+    <footer class="footer-pizzeria">
+        <div class="footer-contenedor">
+            <div class="footer-col">
+                <h3>FNAF <span>Pizzería</span></h3>
+                <p>Recetas tradicionales horneadas con dedicación, masa madre de lenta fermentación e ingredientes
+                    seleccionados.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="menu.html">Menú</a></li>
+                    <li><a href="index.html#combos">Combos</a></li>
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Horarios y Contacto</h4>
+                <p>Barranquilla, Colombia</p>
+                <p>Mar - Dom: 12:00 PM - 10:30 PM</p>
+                <p>+57 300 000 0000</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>FNAF Pizzería</strong>. Todos los derechos reservados.</p>
+            <p class="autor">Desarrollado por <span>Jose Navarro</span></p>
+        </div>
+    </footer>
+
+    <div id="modal-pedido" class="modal-overlay">
+        <div class="modal-caja">
+            <button type="button" id="cerrar-modal" class="modal-cerrar">&times;</button>
+
+            <div class="modal-grid">
+                <div class="modal-img-box">
+                    <img id="modal-img" src="" alt="Producto seleccionado">
+                </div>
+
+                <div class="modal-info">
+                    <span class="subtitulo-retro">Detalle del Pedido</span>
+                    <h2 id="modal-titulo">Nombre de la Pizza</h2>
+                    <p id="modal-desc" class="modal-descripcion">Descripción del producto...</p>
+
+                    <div id="bloque-tallas" class="modal-tallas">
+                        <label class="modal-label">Elige el tamaño:</label>
+                        <div class="tallas-opciones">
+                            <button type="button" class="btn-talla active" data-factor="1" data-porciones="4">
+                                <strong>Personal</strong>
+                                <span>4 porciones</span>
+                            </button>
+                            <button type="button" class="btn-talla" data-factor="1.45" data-porciones="6">
+                                <strong>Mediana</strong>
+                                <span>6 porciones</span>
+                            </button>
+                            <button type="button" class="btn-talla" data-factor="1.85" data-porciones="8">
+                                <strong>Familiar</strong>
+                                <span>8 porciones</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="modal-precios-box">
+                        <div class="precio-fila">
+                            <span>Precio total:</span>
+                            <strong id="modal-precio-total" class="precio-destacado">$0</strong>
+                        </div>
+                        <div id="fila-porcion" class="precio-fila sub-fila">
+                            <span>Valor por porción (<span id="num-porciones">4</span> und):</span>
+                            <strong id="modal-precio-porcion">$0</strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-acciones">
+                        <div class="cantidad-control">
+                            <button type="button" id="btn-restar">-</button>
+                            <span id="modal-cantidad">1</span>
+                            <button type="button" id="btn-sumar">+</button>
+                        </div>
+                        <button type="button" id="btn-confirmar-pedido" class="btn-pedir modal-btn-confirmar">
+                            Agregar al Pedido
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/menu.js"></script>
+
+</body>
+
+</html>

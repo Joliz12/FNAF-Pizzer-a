@@ -1,0 +1,118 @@
+/* ================= SECCIÓN RESEÑAS ================= */
+.seccion-resenas {
+  background-color: #ffffff;
+  padding: 75px 8%;
+}
+
+.resenas-contenedor {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.resenas-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.etiqueta-resenas {
+  display: inline-block;
+  background-color: var(--rojo-retro);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+
+.resenas-header h2 {
+  color: var(--azul-pizarra);
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.resenas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.resena-card {
+  background-color: #ffffff; /* Tarjeta blanca sobre fondo blanco */
+  padding: 30px 26px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Sombra un poco más marcada para que resalte bien sobre el fondo blanco */
+  box-shadow: 0 10px 30px rgba(20, 54, 74, 0.12);
+  border: 1px solid rgba(20, 54, 74, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.resena-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(20, 54, 74, 0.22);
+}
+
+.resena-estrellas {
+  color: var(--amarillo-mostaza);
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.resena-texto {
+  color: var(--azul-oscuro);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+.resena-autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 54, 74, 0.12);
+}
+
+.autor-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--rojo-retro);
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.resena-autor h4 {
+  color: var(--azul-pizarra);
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+.resena-autor span {
+  color: var(--azul-oscuro);
+  opacity: 0.75;
+  font-size: 0.8rem;
+}
+
+/* ================= RESPONSIVE MÓVIL ================= */
+@media (max-width: 650px) {
+  .seccion-resenas {
+    padding: 55px 20px;
+  }
+
+  .resenas-header h2 {
+    font-size: 1.65rem;
+  }
+}

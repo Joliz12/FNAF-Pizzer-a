@@ -1,0 +1,137 @@
+/* ================= SECCIÓN NOSOTROS / HISTORIA ================= */
+.seccion-nosotros {
+  background-color: white;
+  padding: 70px 20px;
+}
+
+.nosotros-contenedor {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.nosotros-imagen {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.marco-foto {
+  position: relative;
+  background-color: #FFFFFF;
+  padding: 12px 12px 35px 12px;
+  border-radius: 8px;
+  box-shadow: 10px 10px 0px var(--amarillo-mostaza);
+  max-width: 450px;
+  width: 100%;
+}
+
+.marco-foto img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.insignia-retro {
+  position: absolute;
+  bottom: 8px;
+  right: 15px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--azul-pizarra);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nosotros-contenido {
+  flex: 1.2;
+}
+
+.subtitulo-retro {
+  display: inline-block;
+  background-color: var(--rojo-retro);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.nosotros-contenido h2 {
+  color: var(--azul-pizarra);
+  font-size: 2.1rem;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.nosotros-contenido p {
+  color: var(--azul-oscuro);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin-bottom: 15px;
+}
+
+.pilares-grid {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.pilar-item {
+  flex: 1;
+  background-color: var(--azul-pizarra);
+  color: var(--crema-vintage);
+  padding: 15px 10px;
+  border-radius: 8px;
+  text-align: center;
+  border-bottom: 4px solid var(--amarillo-mostaza);
+}
+
+.pilar-numero {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--amarillo-mostaza);
+  margin-bottom: 4px;
+}
+
+.pilar-texto {
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 850px) {
+  .nosotros-contenedor {
+    flex-direction: column;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .marco-foto {
+    max-width: 360px;
+    box-shadow: 7px 7px 0px var(--amarillo-mostaza);
+  }
+
+  .marco-foto img {
+    height: 250px;
+  }
+
+  .nosotros-contenido h2 {
+    font-size: 1.7rem;
+  }
+
+  .pilares-grid {
+    gap: 10px;
+  }
+
+  .pilar-numero {
+    font-size: 1.2rem;
+  }
+}

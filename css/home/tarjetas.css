@@ -1,11 +1,11 @@
 .destacadas-wrapper {
-    background-color: #f7f2e7; /* Crema vintage */
+    background-color: #ffffff;
     padding: 70px 8%;
 }
 
 .titulo-destacadas {
     text-align: center;
-    color: #2b455c; /* Azul pizarra */
+    color: var(--azul-pizarra);
     font-size: 2rem;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -16,11 +16,11 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 40px;
-    background-color: #f7f2e7; /* Crema vintage */
+    background-color: #ffffff;
 }
 
 .card {
-    background: transparent; /* Sin caja blanca */
+    background: transparent; 
     border: none;
     display: flex;
     flex-direction: column;
@@ -32,10 +32,10 @@
 .card img {
     width: 210px;
     height: 210px;
-    border-radius: 50%; /* Pizza circular */
+    border-radius: 50%; 
     object-fit: cover;
-    box-shadow: 0 12px 25px rgba(43, 69, 92, 0.25);
-    border: 4px solid #f2b705; /* Aro dorado/mostaza */
+    box-shadow: 0 12px 25px rgba(20, 54, 74, 0.25);
+    border: 4px solid var(--amarillo-mostaza); 
     margin-bottom: 20px;
 }
 
@@ -47,13 +47,13 @@
 }
 
 .card-body h2 {
-    color: #2b455c;
+    color: var(--azul-pizarra);
     font-size: 1.4rem;
     margin-bottom: 8px;
 }
 
 .card-body p {
-    color: #555;
+    color: var(--azul-oscuro);
     font-size: 0.92rem;
     line-height: 1.5;
     margin-bottom: 18px;
@@ -61,23 +61,22 @@
 }
 
 .btn-pedir {
-    background-color: #c84b31;
+    background-color: var(--rojo-retro);
     color: #fff;
     text-decoration: none;
     font-weight: bold;
     padding: 10px 26px;
     border-radius: 50px;
     letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(200, 75, 49, 0.3);
+    box-shadow: 0 4px 12px rgba(201, 59, 43, 0.3);
     transition: all 0.2s ease;
 }
 
 .btn-pedir:hover {
-    background-color: #2b455c;
-    box-shadow: 0 6px 15px rgba(43, 69, 92, 0.35);
+    background-color: var(--azul-pizarra);
+    box-shadow: 0 6px 15px rgba(31, 78, 104, 0.35);
 }
 
-/* Botón final Ver el Menú */
 .contenedor-ver-menu {
     text-align: center;
     margin-top: 55px;
@@ -85,21 +84,22 @@
 
 .btn-ver-menu {
     display: inline-block;
-    background-color: #2b455c; /* Azul pizarra */
-    color: #f2b705; /* Amarillo mostaza */
+    background-color: var(--azul-pizarra); 
+    color: var(--amarillo-mostaza); 
     text-decoration: none;
     font-weight: bold;
     font-size: 1rem;
     padding: 13px 34px;
     border-radius: 50px;
-    border: 2px solid #f2b705;
+    border: 2px solid var(--amarillo-mostaza);
     letter-spacing: 0.5px;
-    box-shadow: 0 6px 15px rgba(43, 69, 92, 0.25);
+    box-shadow: 0 6px 15px rgba(31, 78, 104, 0.25);
     transition: all 0.2s ease;
 }
 
 .btn-ver-menu:hover {
-    background-color: #c84b31;
+    background-color: var(--rojo-retro);
     color: #ffffff;
+    border-color: var(--rojo-retro);
     transform: translateY(-2px);
 }

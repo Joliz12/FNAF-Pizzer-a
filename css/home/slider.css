@@ -1,0 +1,144 @@
+.slider {
+    width: 100%;
+    height: 580px;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--azul-oscuro);
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: none;
+    animation: fadeSlide 0.5s ease-in-out;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.slide img {
+    width: 55%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.contenido {
+    width: 45%;
+    background-color: var(--azul-pizarra);
+    color: var(--crema-vintage);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+    box-sizing: border-box;
+}
+
+.contenido h1, 
+.contenido h2 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.contenido p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 420px;
+    margin-bottom: 22px;
+}
+
+.contenido.a {
+    background-color: var(--amarillo-mostaza);
+    color: var(--azul-oscuro);
+}
+
+.contenido.b {
+    background-color: var(--rojo-retro);
+    color: #ffffff;
+}
+
+.contenido.c {
+    background-color: var(--azul-pizarra); 
+    color: var(--crema-vintage);
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: rgba(20, 54, 74, 0.65); 
+    color: var(--crema-vintage);
+    border: 2px solid var(--amarillo-mostaza);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.prev {
+    left: 18px;
+}
+
+.next {
+    right: 18px;
+}
+
+.prev:hover, .next:hover {
+    background-color: var(--amarillo-mostaza);
+    color: var(--azul-oscuro);
+    transform: translateY(-50%) scale(1.08);
+}
+
+@media (max-width: 768px) {
+    .slider {
+        height: 440px;
+    }
+
+    .slide img {
+        width: 100%;
+    }
+
+    .contenido,
+    .contenido.a,
+    .contenido.b,
+    .contenido.c {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;       
+        background: linear-gradient(to top, rgba(17, 34, 45, 0.85), rgba(17, 34, 45, 0.45));
+        color: #ffffff;
+        padding: 25px 55px;
+    }
+
+    .contenido h1,
+    .contenido h2 {
+        font-size: 1.75rem;
+    }
+
+    .contenido p {
+        font-size: 0.95rem;
+    }
+
+    .prev, .next {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+}

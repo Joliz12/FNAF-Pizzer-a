@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FNAF Pizzerías | Recetas Tradicionales</title>
+    <title>FNAF Pizzería | Recetas Tradicionales</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -13,11 +13,11 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body id="home">
 
     <header class="navbar">
         <div class="navbar-container">
-            <a href="#" class="brand">
+            <a href="#home" class="brand">
                 <img src="img/favicon.png" alt="Logo FNAF Pizzería" class="brand-logo">
                 <div class="brand-text">
                     <span class="brand-title">FNAF PIZZERÍA</span>
@@ -27,15 +27,15 @@
 
             <nav class="nav-menu">
                 <ul class="nav-links">
-                    <li><a href="#inicio" class="active">Inicio</a></li>
-                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#home" class="active">Inicio</a></li>
+                    <li><a href="menu.html">Menú</a></li>
                     <li><a href="#combos">Combos</a></li>
                     <li><a href="#nosotros">Nosotros</a></li>
                 </ul>
             </nav>
 
             <div class="nav-actions">
-                <a href="#pedir" class="btn-order">¡Pedir Ahora!</a>
+                <a href="menu.html" class="btn-order">¡Pedir Ahora!</a>
             </div>
         </div>
     </header>
@@ -44,11 +44,9 @@
     <main>
         <section class="slider">
 
-            <!-- Botones de navegación -->
             <button class="prev" id="prev">&#10094;</button>
             <button class="next" id="next">&#10095;</button>
 
-            <!-- Slide 1 -->
             <div class="slide slide1">
                 <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314947/napolitana.png"
                     alt="Pizza napolitana">
@@ -62,7 +60,6 @@
                 </div>
             </div>
 
-            <!-- Slide 2 -->
             <div class="slide slide2">
                 <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314902/margarita.png"
                     alt="Pizza de la casa">
@@ -74,10 +71,8 @@
                 </div>
             </div>
 
-            <!-- Slide 3 -->
             <div class="slide slide3">
-                <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796313850/4quesos.png"
-                    alt="Pasta italiana">
+                <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796313850/4quesos.png" alt="italiana">
 
                 <div class="contenido c">
                     <h1>La Hermosa Cuatro Quesos</h1>
@@ -89,55 +84,203 @@
         </section>
 
 
-<section class="destacadas-wrapper">
-    <h2 class="titulo-destacadas">Pizzas Destacadas</h2>
+        <section class="destacadas-wrapper" id="menu">
+            <h2 class="titulo-destacadas">Pizzas Destacadas</h2>
 
-    <div class="tarjetas">
-        <article class="card">
-            <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314709/Pizza-Diavola.webp" alt="Prosciutto e Rucola">
-            <div class="card-body">
-                <h2>Prosciutto e Rucola</h2>
-                <p>Una combinación equilibrada sobre base de tomate y mozzarella fundida.</p>
-                <a href="#" class="btn-pedir">¡Pídelo Ya!</a>
+            <div class="tarjetas">
+                <article class="card">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314709/Pizza-Diavola.webp"
+                        alt="Prosciutto e Rucola">
+                    <div class="card-body">
+                        <h2>Prosciutto e Rucola</h2>
+                        <p>Una combinación equilibrada sobre base de tomate y mozzarella fundida.</p>
+                        <a href="menu.html?pizza=Prosciutto%20e%20Rucola" class="btn-pedir">¡Pídelo Ya!</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429463/photo-1628840042765-356cda07504e.avif"
+                        alt="Diavola Artesanal">
+                    <div class="card-body">
+                        <h2>Diavola Artesanal</h2>
+                        <p>Para los amantes de los sabores intensos; lleva salsa de tomate rústica, mozzarella, rodajas
+                            de salami picante tipo calabrese.</p>
+                        <a href="menu.html?pizza=Diavola%20Artesanal" class="btn-pedir">¡Pídelo Ya!</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429481/photo-1571407970349-bc81e7e96d47.avif"
+                        alt="Funghi e Tartufo">
+                    <div class="card-body">
+                        <h2>Funghi e Tartufo</h2>
+                        <p>Base blanca de mozzarella cremosa cubierta con champiñones frescos salteados al ajo, tomillo
+                            aromático y unas gotas de aceite de trufa negra.</p>
+                        <a href="menu.html?pizza=Funghi%20e%20Tartufo" class="btn-pedir">¡Pídelo Ya!</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429575/photo-1593560708920-61dd98c46a4e.avif"
+                        alt="Capricciosa Tradicional">
+                    <div class="card-body">
+                        <h2>Capricciosa Tradicional</h2>
+                        <p>Una receta abundante y clásica con salsa de tomate, mozzarella, jamón cocido artesanal,
+                            champiñones frescos, corazones de alcachofa y aceitunas negras.</p>
+                        <a href="menu.html?pizza=Capricciosa%20Tradicional" class="btn-pedir">¡Pídelo Ya!</a>
+                    </div>
+                </article>
             </div>
-        </article>
 
-        <article class="card">
-            <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314709/Pizza-Diavola.webp" alt="Diavola Artesanal">
-            <div class="card-body">
-                <h2>Diavola Artesanal</h2>
-                <p>Para los amantes de los sabores intensos; lleva salsa de tomate rústica, mozzarella, rodajas de salami picante tipo calabrese.</p>
-                <a href="#" class="btn-pedir">¡Pídelo Ya!</a>
+            <div class="contenedor-ver-menu">
+                <a href="menu.html" class="btn-ver-menu">Ver el Menú</a>
             </div>
-        </article>
+        </section>
 
-        <article class="card">
-            <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796315202/Truffle-Funghi-e-Pancetta-Dantes-Award-Winning-Sourdough-Pizza.webp" alt="Funghi e Tartufo">
-            <div class="card-body">
-                <h2>Funghi e Tartufo</h2>
-                <p>Base blanca de mozzarella cremosa cubierta con champiñones frescos salteados al ajo, tomillo aromático y unas gotas de aceite de trufa negra.</p>
-                <a href="#" class="btn-pedir">¡Pídelo Ya!</a>
+        <section id="nosotros" class="seccion-nosotros">
+            <div class="nosotros-contenedor">
+
+                <div class="nosotros-imagen">
+                    <div class="marco-foto">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796426017/photo-1513104890138-7c749659a591.avif"
+                            alt="Horno tradicional FNAF Pizzería">
+                        <span class="insignia-retro">Recetas de Familia</span>
+                    </div>
+                </div>
+
+                <div class="nosotros-contenido">
+                    <span class="subtitulo-retro">Nuestra Tradición</span>
+                    <h2>Más que una pizza, un legado artesanal</h2>
+                    <p>
+                        En <strong>FNAF Pizzería</strong> nacimos con una idea sencilla: rescatar el sabor auténtico de
+                        la cocina tradicional sin atajos. Todo comenzó en una pequeña cocina familiar, experimentando
+                        con tiempos largos de fermentación hasta lograr una masa ligera, crujiente por fuera y suave por
+                        dentro.
+                    </p>
+                    <p>
+                        Cada ingrediente es seleccionado con dedicación: tomates madurados al sol, quesos frescos y
+                        especias naturales. Nuestro maestro ardilla simboliza exactamente eso: el trabajo paciente, el
+                        cuidado por el detalle y el cariño puesto en cada horneada.
+                    </p>
+
+                    <div class="pilares-grid">
+                        <div class="pilar-item">
+                            <span class="pilar-numero">48h</span>
+                            <span class="pilar-texto">Fermentación lenta</span>
+                        </div>
+                        <div class="pilar-item">
+                            <span class="pilar-numero">100%</span>
+                            <span class="pilar-texto">Ingredientes frescos</span>
+                        </div>
+                        <div class="pilar-item">
+                            <span class="pilar-numero">400°C</span>
+                            <span class="pilar-texto">Horneado artesanal</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-        </article>
+        </section>
 
-        <article class="card">
-            <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796315268/istockphoto-2175758429-612x612.jpg" alt="Capricciosa Tradicional">
-            <div class="card-body">
-                <h2>Capricciosa Tradicional</h2>
-                <p>Una receta abundante y clásica con salsa de tomate, mozzarella, jamón cocido artesanal, champiñones frescos, corazones de alcachofa y aceitunas negras.</p>
-                <a href="#" class="btn-pedir">¡Pídelo Ya!</a>
+        <section id="resenas" class="seccion-resenas">
+            <div class="resenas-contenedor">
+
+                <div class="resenas-header">
+                    <span class="etiqueta-resenas">Opiniones Reales</span>
+                    <h2>Lo que dicen nuestros clientes</h2>
+                </div>
+
+                <div class="resenas-grid">
+
+                    <article class="resena-card">
+                        <div class="resena-estrellas">★★★★★</div>
+                        <p class="resena-texto">
+                            "La masa es otra cosa, súper ligera y con ese borde crujiente de horno tradicional. La
+                            Prosciutto e Rucola es mi favorita fija de los fines de semana."
+                        </p>
+                        <div class="resena-autor">
+                            <div class="autor-avatar">CM</div>
+                            <div>
+                                <h4>Carlos Mendoza</h4>
+                                <span>Cliente frecuente</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="resena-card">
+                        <div class="resena-estrellas">★★★★★</div>
+                        <p class="resena-texto">
+                            "Se nota que usan ingredientes frescos de verdad. Pedimos la Diavola Artesanal y llegó
+                            calientita, con el punto exacto de picante y queso derretido."
+                        </p>
+                        <div class="resena-autor">
+                            <div class="autor-avatar">VR</div>
+                            <div>
+                                <h4>Valeria Rojas</h4>
+                                <span>Pedido a domicilio</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="resena-card">
+                        <div class="resena-estrellas">★★★★★</div>
+                        <p class="resena-texto">
+                            "Un sabor artesanal que no se encuentra fácil. La atención es excelente y el detalle de la
+                            presentación hace que quieras volver a pedir."
+                        </p>
+                        <div class="resena-autor">
+                            <div class="autor-avatar">AG</div>
+                            <div>
+                                <h4>Andrés Gómez</h4>
+                                <span>Amante de la pizza</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
             </div>
-        </article>
-    </div>
-
-    <div class="contenedor-ver-menu">
-        <a href="menu.html" class="btn-ver-menu">Ver el Menú</a>
-    </div>
-</section>
-
+        </section>
     </main>
 
+    <footer class="footer-pizzeria">
+        <div class="footer-contenedor">
+
+            <div class="footer-col">
+                <h3>FNAF <span>Pizzería</span></h3>
+                <p>Recetas tradicionales horneadas con dedicación, masa madre de lenta fermentación e ingredientes
+                    seleccionados.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#combos">Combos</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Horarios y Contacto</h4>
+                <p>Barranquilla, Colombia</p>
+                <p>Mar - Dom: 12:00 PM - 10:30 PM</p>
+                <p>+57 300 000 0000</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>FNAF Pizzería</strong>. Todos los derechos reservados.</p>
+            <p class="autor">Desarrollado por <span>Jose Navarro</span></p>
+        </div>
+    </footer>
+
+
+
     <script src="js/index.js"></script>
+
 </body>
 
 </html>
