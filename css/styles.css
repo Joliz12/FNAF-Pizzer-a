@@ -6,10 +6,11 @@
 @import url("../css/home/footer.css");
 @import url("../css/home/resenas.css");
 @import url("../css/home/faq.css");
-
+@import url("../css/home/carrito.css");
 /* menu */
 @import url("../css/menu/menu.css");
 @import url("../css/menu/modal-menu.css");
+
 
 :root {
     --azul-pizarra: #1f4e68;

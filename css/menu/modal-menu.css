@@ -217,6 +217,168 @@
   text-align: center;
   padding: 12px 20px;
 }
+.modal-extras {
+  margin-bottom: 18px;
+}
+
+.extras-opciones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.extra-item {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(31, 78, 104, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--azul-oscuro);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.extra-item:has(input:checked) {
+  border-color: var(--rojo-retro);
+  background-color: rgba(201, 59, 43, 0.06);
+}
+
+.extra-item input {
+  accent-color: var(--rojo-retro);
+  cursor: pointer;
+}
+
+.extra-item span {
+  flex: 1;
+  font-weight: 600;
+}
+
+.extra-item small {
+  color: var(--azul-pizarra);
+  font-weight: bold;
+}
+
+/* ================= TOAST Y COMPROBANTE DE ORDEN ================= */
+.toast-container {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  z-index: 11000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-msg {
+  background-color: var(--azul-oscuro);
+  color: var(--crema-vintage);
+  border-left: 5px solid var(--amarillo-mostaza);
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  max-width: 310px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  animation: entrarToast 0.3s ease, salirToast 0.3s ease 3.2s forwards;
+}
+
+.toast-msg.error {
+  border-left-color: var(--rojo-retro);
+}
+
+.toast-msg strong {
+  display: block;
+  color: var(--amarillo-mostaza);
+  margin-bottom: 2px;
+}
+
+@keyframes entrarToast {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes salirToast {
+  to { opacity: 0; transform: translateY(10px); }
+}
+
+/* Tarjeta de confirmación dentro del carrito */
+.orden-confirmada-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: center;
+  border-top: 5px solid #1e824c;
+  box-shadow: 0 8px 20px rgba(20, 54, 74, 0.1);
+  margin-top: 10px;
+}
+
+.orden-check {
+  width: 54px;
+  height: 54px;
+  background-color: #1e824c;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.orden-confirmada-card h4 {
+  color: var(--azul-pizarra);
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+}
+
+.orden-numero {
+  display: inline-block;
+  background-color: var(--amarillo-mostaza);
+  color: var(--azul-oscuro);
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+
+.orden-resumen-datos {
+  background-color: var(--crema-vintage);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.86rem;
+  color: var(--azul-oscuro);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.btn-whatsapp-orden {
+  background-color: #25D366;
+  color: #ffffff;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 18px;
+  width: 100%;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-whatsapp-orden:hover {
+  background-color: #1ebe5d;
+  transform: translateY(-2px);
+}
 
 /* ================= RESPONSIVE MÓVIL ================= */
 @media (max-width: 720px) {

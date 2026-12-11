@@ -1,0 +1,231 @@
+/* ================= CARRITO DE COMPRAS FLOTANTE Y PANEL ================= */
+.carrito-flotante {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--rojo-retro);
+  color: #ffffff;
+  border: 3px solid var(--amarillo-mostaza);
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 9000;
+  box-shadow: 0 10px 25px rgba(20, 54, 74, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.carrito-flotante:hover {
+  transform: scale(1.08);
+  background-color: var(--azul-pizarra);
+}
+
+.carrito-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: var(--amarillo-mostaza);
+  color: var(--azul-oscuro);
+  font-size: 0.82rem;
+  font-weight: bold;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Fondo oscuro detrás del panel */
+.carrito-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(17, 34, 45, 0.72);
+  z-index: 10000;
+  display: none;
+  justify-content: flex-end;
+}
+
+.carrito-overlay.abierto {
+  display: flex;
+}
+
+/* Panel lateral deslizable */
+.carrito-panel {
+  background-color: var(--crema-vintage);
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.4);
+  animation: entrarDerecha 0.25s ease;
+}
+
+@keyframes entrarDerecha {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.carrito-header {
+  background-color: var(--azul-pizarra);
+  color: var(--crema-vintage);
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--amarillo-mostaza);
+}
+
+.carrito-header h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.carrito-cerrar {
+  background: none;
+  border: none;
+  color: var(--crema-vintage);
+  font-size: 1.8rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.carrito-lista {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.carrito-vacio {
+  text-align: center;
+  color: var(--azul-oscuro);
+  opacity: 0.75;
+  margin-top: 40px;
+}
+
+/* Tarjeta de cada ítem dentro del carrito */
+.carrito-item {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(20, 54, 74, 0.08);
+}
+
+.carrito-item img {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.carrito-item-info {
+  flex: 1;
+}
+
+.carrito-item-info h4 {
+  margin: 0 0 3px;
+  color: var(--azul-pizarra);
+  font-size: 0.95rem;
+}
+
+.carrito-item-detalle {
+  font-size: 0.8rem;
+  color: var(--azul-oscuro);
+  opacity: 0.8;
+  display: block;
+}
+
+.carrito-item-precio {
+  font-weight: bold;
+  color: var(--rojo-retro);
+  font-size: 0.92rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.carrito-item-controles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.carrito-item-controles button {
+  background-color: var(--azul-pizarra);
+  color: #ffffff;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.carrito-item-controles span {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: var(--azul-oscuro);
+}
+
+/* Pie del carrito con total y datos */
+.carrito-footer {
+  background-color: #ffffff;
+  padding: 18px 20px;
+  border-top: 2px solid rgba(20, 54, 74, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carrito-total-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  color: var(--azul-oscuro);
+  margin-bottom: 4px;
+}
+
+.carrito-total-fila strong {
+  color: var(--rojo-retro);
+  font-size: 1.35rem;
+}
+
+.carrito-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid rgba(31, 78, 104, 0.25);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.carrito-input:focus {
+  border-color: var(--azul-pizarra);
+}
+
+.carrito-btn-finalizar {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  padding: 12px;
+  margin-top: 4px;
+}

@@ -17,7 +17,7 @@
 
     <header class="navbar">
         <div class="navbar-container">
-            <a href="#home" class="brand">
+            <a href="index.html" class="brand">
                 <img src="img/favicon.png" alt="Logo FNAF Pizzería" class="brand-logo">
                 <div class="brand-text">
                     <span class="brand-title">FNAF PIZZERÍA</span>
@@ -25,13 +25,17 @@
                 </div>
             </a>
 
-            <nav class="nav-menu">
+            <!-- Botón hamburguesa solo visible en móviles -->
+            <button type="button" id="btn-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú">
+                ☰
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
                 <ul class="nav-links">
-                    <li><a href="#home" class="active">Inicio</a></li>
+                    <li><a href="index.html">Inicio</a></li>
                     <li><a href="menu.html">Menú</a></li>
-                    <li><a href="#combos">Combos</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="index.html#combos">Combos</a></li>
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
                 </ul>
             </nav>
 
@@ -318,9 +322,63 @@
         </div>
     </footer>
 
+<!-- BOTÓN FLOTANTE DEL CARRITO -->
+    <button type="button" id="btn-abrir-carrito" class="carrito-flotante" aria-label="Ver carrito">
+        🛒 <span id="carrito-contador" class="carrito-badge">0</span>
+    </button>
 
+    <!-- PANEL LATERAL DEL CARRITO (DRAWER) -->
+    <div id="carrito-overlay" class="carrito-overlay">
+        <aside class="carrito-panel">
+            <div class="carrito-header">
+                <h3>Tu Pedido</h3>
+                <button type="button" id="btn-cerrar-carrito" class="carrito-cerrar">&times;</button>
+            </div>
+
+            <!-- Lista dinámica de productos agregados -->
+            <div id="carrito-lista" class="carrito-lista">
+                <p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>
+            </div>
+
+            <!-- Resumen y formulario rápido de cierre -->
+            <div id="carrito-footer" class="carrito-footer" style="display: none;">
+                <div class="carrito-desglose">
+                    <div class="carrito-sub-fila">
+                        <span>Subtotal:</span>
+                        <span id="carrito-subtotal">$0</span>
+                    </div>
+                    <div class="carrito-sub-fila">
+                        <span>Domicilio <small id="domicilio-nota">(Gratis desde $60.000)</small>:</span>
+                        <strong id="carrito-domicilio">$5.000</strong>
+                    </div>
+                    <div class="carrito-total-fila">
+                        <span>Total a pagar:</span>
+                        <strong id="carrito-total">$0</strong>
+                    </div>
+                </div>
+
+                <input type="text" id="cliente-nombre" class="carrito-input" placeholder="Tu nombre completo" required>
+                <input type="text" id="cliente-direccion" class="carrito-input"
+                    placeholder="Dirección de entrega en Barranquilla" required>
+                <select id="cliente-pago" class="carrito-input">
+                    <option value="Efectivo">Pago en Efectivo</option>
+                    <option value="Nequi">Transferencia Nequi</option>
+                    <option value="Daviplata">Transferencia Daviplata</option>
+                    <option value="Datáfono">Tarjeta (Datáfono)</option>
+                </select>
+
+                <button type="button" id="btn-finalizar-compra" class="btn-pedir carrito-btn-finalizar">
+                    Confirmar Pedido
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
 
     <script src="js/index.js"></script>
+    <script src="js/carrito.js"></script>
+
 
 </body>
 

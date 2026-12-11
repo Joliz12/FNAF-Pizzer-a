@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // ================= FILTROS DEL MENÚ =================
   const botonesFiltro = document.querySelectorAll('.btn-filtro');
   const platos = document.querySelectorAll('.menu-item');
 
@@ -19,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ================= MODAL DE PEDIDOS, TALLAS Y EXTRAS =================
   const modal = document.getElementById('modal-pedido');
   if (!modal) return;
 
@@ -27,6 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalTitulo = document.getElementById('modal-titulo');
   const modalDesc = document.getElementById('modal-desc');
   const bloqueTallas = document.getElementById('bloque-tallas');
+  const bloqueExtras = document.getElementById('bloque-extras');
+  const checksExtras = document.querySelectorAll('.check-extra');
   const filaPorcion = document.getElementById('fila-porcion');
   const botonesTalla = document.querySelectorAll('.btn-talla');
   const modalPrecioTotal = document.getElementById('modal-precio-total');
@@ -47,8 +51,23 @@ document.addEventListener('DOMContentLoaded', () => {
     return '$' + Math.round(valor).toLocaleString('es-CO');
   };
 
+  const obtenerExtrasSeleccionados = () => {
+    let sumaExtras = 0;
+    let nombresExtras = [];
+
+    checksExtras.forEach(chk => {
+      if (chk.checked) {
+        sumaExtras += parseInt(chk.getAttribute('data-precio'), 10) || 0;
+        nombresExtras.push(chk.value);
+      }
+    });
+
+    return { sumaExtras, nombresExtras };
+  };
+
   const actualizarCalculos = () => {
-    const precioUnitario = esPizza ? (precioBase * factorTalla) : precioBase;
+    const { sumaExtras } = obtenerExtrasSeleccionados();
+    const precioUnitario = esPizza ? ((precioBase * factorTalla) + sumaExtras) : precioBase;
     const total = precioUnitario * cantidad;
 
     modalPrecioTotal.textContent = formatearPesos(total);
@@ -57,11 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const valorPorPorcion = precioUnitario / porciones;
       numPorcionesSpan.textContent = porciones;
       modalPrecioPorcion.textContent = formatearPesos(valorPorPorcion);
-    console.log("El total de la porsion es: ",valorPorPorcion);
     }
-
-
-    console.log("El total es: ",total)
   };
 
   const abrirModalConTarjeta = (tarjeta) => {
@@ -86,8 +101,10 @@ document.addEventListener('DOMContentLoaded', () => {
     esPizza = (!categoria || categoria === 'pizzas');
 
     bloqueTallas.style.display = esPizza ? 'block' : 'none';
+    if (bloqueExtras) bloqueExtras.style.display = esPizza ? 'block' : 'none';
     filaPorcion.style.display = esPizza ? 'flex' : 'none';
 
+    // Reiniciar estado
     cantidad = 1;
     factorTalla = 1;
     porciones = 4;
@@ -95,11 +112,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     botonesTalla.forEach(b => b.classList.remove('active'));
     if (botonesTalla[0]) botonesTalla[0].classList.add('active');
+    checksExtras.forEach(chk => chk.checked = false);
 
     actualizarCalculos();
     modal.classList.add('abierto');
   };
 
+  // Abrir al tocar "Pedir"
   const botonesPedir = document.querySelectorAll('.btn-pedir');
   botonesPedir.forEach(boton => {
     if (boton.id === 'btn-confirmar-pedido') return;
@@ -111,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Abrir automáticamente si viene desde index.html (?pizza=Nombre)
   const parametrosURL = new URLSearchParams(window.location.search);
   const pizzaSeleccionada = parametrosURL.get('pizza');
 
@@ -119,13 +139,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const tituloPlato = plato.querySelector('h3');
       if (tituloPlato && tituloPlato.textContent.trim().toLowerCase() === pizzaSeleccionada.trim().toLowerCase()) {
         abrirModalConTarjeta(plato);
-        
-        // Limpia la URL (quita ?pizza=...) sin recargar la página
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     });
   }
 
+  // Cambio de talla
   botonesTalla.forEach(botonTalla => {
     botonTalla.addEventListener('click', () => {
       botonesTalla.forEach(b => b.classList.remove('active'));
@@ -137,6 +156,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Cambio en checkboxes de extras
+  checksExtras.forEach(chk => {
+    chk.addEventListener('change', actualizarCalculos);
+  });
+
+  // Botones + y -
   btnSumar.addEventListener('click', () => {
     cantidad++;
     modalCantidadSpan.textContent = cantidad;
@@ -151,6 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Cerrar modal
   btnCerrar.addEventListener('click', () => {
     modal.classList.remove('abierto');
   });
@@ -161,10 +187,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Confirmar y enviar al carrito
   btnConfirmar.addEventListener('click', () => {
     const tallaActiva = document.querySelector('.btn-talla.active strong');
-    const tallaTexto = esPizza && tallaActiva ? ` (${tallaActiva.textContent})` : '';
-    alert(`Agregaste: ${cantidad}x ${modalTitulo.textContent}${tallaTexto} - Total: ${modalPrecioTotal.textContent}`);
+    const tallaNombre = esPizza && tallaActiva ? tallaActiva.textContent : '';
+    const { sumaExtras, nombresExtras } = obtenerExtrasSeleccionados();
+    const precioUnitario = esPizza ? Math.round((precioBase * factorTalla) + sumaExtras) : precioBase;
+    const extrasTexto = nombresExtras.length > 0 ? ` + ${nombresExtras.join(', ')}` : '';
+
+    if (typeof window.agregarAlCarrito === 'function') {
+      window.agregarAlCarrito({
+        id: `${modalTitulo.textContent}-${tallaNombre}-${nombresExtras.join('-')}`,
+        nombre: modalTitulo.textContent,
+        talla: esPizza ? `${tallaNombre}${extrasTexto}` : '',
+        precio: precioUnitario,
+        cantidad: cantidad,
+        imagen: modalImg.src
+      });
+    }
+
     modal.classList.remove('abierto');
   });
 });

@@ -62,6 +62,27 @@
     margin-top: 2px;
 }
 
+/* Botón hamburguesa oculto en escritorio */
+.btn-hamburguesa {
+    display: none;
+    background-color: var(--rojo-retro);
+    color: var(--crema-vintage);
+    border: 2px solid var(--crema-vintage);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 var(--borde-oscuro);
+    font-size: 1.45rem;
+    padding: 5px 12px;
+    cursor: pointer;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.btn-hamburguesa:hover {
+    background-color: var(--amarillo-mostaza);
+    color: var(--borde-oscuro);
+    border-color: var(--borde-oscuro);
+}
+
 .nav-links {
     list-style: none;
     display: flex;
@@ -131,8 +152,40 @@
 }
 
 @media (max-width: 768px) {
+    .navbar-container {
+        flex-wrap: wrap;
+        padding: 12px 18px;
+    }
+
+    .btn-hamburguesa {
+        display: block;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
     .nav-menu {
         display: none;
+        width: 100%;
+        order: 3;
+        background-color: var(--azul-oscuro, #14364a);
+        border: 2px solid var(--amarillo-mostaza);
+        border-radius: 12px;
+        margin-top: 14px;
+        padding: 16px 0;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-menu.abierto {
+        display: block;
+        animation: bajarMenu 0.25s ease;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
     }
 
     .brand-title {
@@ -142,5 +195,16 @@
     .brand-logo {
         width: 54px;
         height: 54px;
+    }
+}
+
+@keyframes bajarMenu {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

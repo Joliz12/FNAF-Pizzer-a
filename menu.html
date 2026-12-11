@@ -274,7 +274,8 @@
                     <summary>¿Tienen opciones vegetarianas en pizzas y pastas?</summary>
                     <p>Sí, contamos con recetas 100% vegetarianas como nuestra <strong>Margherita Clásica</strong>,
                         <strong>Quattro Formaggi</strong> y <strong>Funghi e Tartufo</strong>, elaboradas con vegetales
-                        frescos y quesos seleccionados.</p>
+                        frescos y quesos seleccionados.
+                    </p>
                 </details>
             </div>
         </div>
@@ -345,6 +346,35 @@
                         </div>
                     </div>
 
+                    <div id="bloque-extras" class="modal-extras">
+                        <label class="modal-label">Ingredientes adicionales (opcional):</label>
+                        <div class="extras-opciones">
+                            <label class="extra-item">
+                                <input type="checkbox" class="check-extra" value="Borde relleno de queso"
+                                    data-precio="6000">
+                                <span>Borde de queso</span>
+                                <small>+$6.000</small>
+                            </label>
+                            <label class="extra-item">
+                                <input type="checkbox" class="check-extra" value="Extra Mozzarella" data-precio="4500">
+                                <span>Extra Mozzarella</span>
+                                <small>+$4.500</small>
+                            </label>
+                            <label class="extra-item">
+                                <input type="checkbox" class="check-extra" value="Champiñones Portobello"
+                                    data-precio="4000">
+                                <span>Champiñones</span>
+                                <small>+$4.000</small>
+                            </label>
+                            <label class="extra-item">
+                                <input type="checkbox" class="check-extra" value="Pepperoni Madurado"
+                                    data-precio="5000">
+                                <span>Pepperoni</span>
+                                <small>+$5.000</small>
+                            </label>
+                        </div>
+                    </div>
+
                     <div class="modal-precios-box">
                         <div class="precio-fila">
                             <span>Precio total:</span>
@@ -370,9 +400,50 @@
                 </div>
             </div>
         </div>
+    </div> <!-- BOTÓN FLOTANTE DEL CARRITO -->
+    <button type="button" id="btn-abrir-carrito" class="carrito-flotante" aria-label="Ver carrito">
+        🛒 <span id="carrito-contador" class="carrito-badge">0</span>
+    </button>
+
+    <!-- PANEL LATERAL DEL CARRITO (DRAWER) -->
+    <div id="carrito-overlay" class="carrito-overlay">
+        <aside class="carrito-panel">
+            <div class="carrito-header">
+                <h3>Tu Pedido</h3>
+                <button type="button" id="btn-cerrar-carrito" class="carrito-cerrar">&times;</button>
+            </div>
+
+            <!-- Lista dinámica de productos agregados -->
+            <div id="carrito-lista" class="carrito-lista">
+                <p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>
+            </div>
+
+            <!-- Resumen y formulario rápido de cierre -->
+            <div id="carrito-footer" class="carrito-footer" style="display: none;">
+                <div class="carrito-total-fila">
+                    <span>Total a pagar:</span>
+                    <strong id="carrito-total">$0</strong>
+                </div>
+
+                <input type="text" id="cliente-nombre" class="carrito-input" placeholder="Tu nombre completo" required>
+                <input type="text" id="cliente-direccion" class="carrito-input"
+                    placeholder="Dirección de entrega en Barranquilla" required>
+                <select id="cliente-pago" class="carrito-input">
+                    <option value="Efectivo">Pago en Efectivo</option>
+                    <option value="Nequi">Transferencia Nequi</option>
+                    <option value="Daviplata">Transferencia Daviplata</option>
+                    <option value="Datáfono">Tarjeta (Datáfono)</option>
+                </select>
+
+                <button type="button" id="btn-finalizar-compra" class="btn-pedir carrito-btn-finalizar">
+                    Confirmar Pedido
+                </button>
+            </div>
+        </aside>
     </div>
 
     <script src="js/menu.js"></script>
+    <script src="js/carrito.js"></script>
 
 </body>
 
