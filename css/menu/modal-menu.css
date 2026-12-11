@@ -382,34 +382,85 @@
 
 /* ================= RESPONSIVE MÓVIL ================= */
 @media (max-width: 720px) {
+  .modal-overlay {
+    align-items: flex-start; /* Empieza arriba para no cortar la parte superior */
+    overflow-y: auto;        /* Permite scrollear toda la pantalla en celular */
+    padding: 16px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-caja {
+    width: 100%;
+    max-width: 420px;        /* Evita que se vea gigante en pantallas medianas */
+    margin: auto;
+    overflow: visible;       /* Libera el scroll bloqueado */
+  }
+
   .modal-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .modal-img-box {
-    min-height: 190px;
-    max-height: 190px;
+    min-height: 130px;       /* Foto superior más compacta */
+    max-height: 130px;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
   }
 
   .modal-info {
-    padding: 22px 18px;
+    padding: 16px 14px;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   .modal-info h2 {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
+    margin-bottom: 6px;
   }
 
   .modal-descripcion {
-    padding-right: 6px;
-    line-height: 1.45;
+    font-size: 0.84rem;
+    line-height: 1.38;
+    margin-bottom: 12px;
+    overflow-wrap: break-word;
+  }
+
+  .modal-tallas,
+  .modal-extras,
+  .modal-precios-box {
+    margin-bottom: 12px;
+  }
+
+  .tallas-opciones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .btn-talla {
+    padding: 6px 4px;
+  }
+
+  .btn-talla strong {
+    font-size: 0.8rem;
   }
 
   .extras-opciones {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 
   .extra-item {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 10px;
+    font-size: 0.84rem;
+  }
+
+  .modal-precios-box {
     padding: 10px 12px;
-    font-size: 0.88rem;
+  }
+
+  .precio-destacado {
+    font-size: 1.15rem;
   }
 }
