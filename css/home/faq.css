@@ -1,0 +1,123 @@
+/* ================= SECCIÓN PREGUNTAS FRECUENTES (FAQ) ================= */
+.seccion-faq {
+    background-color: white;
+    padding: 75px 8%;
+}
+
+.faq-contenedor {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.faq-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.faq-header h2 {
+    color: var(--azul-pizarra);
+    font-size: 2rem;
+    letter-spacing: 0.5px;
+}
+
+.faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-accordion details {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(20, 54, 74, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.faq-accordion details:hover {
+    box-shadow: 0 12px 28px rgba(20, 54, 74, 0.14);
+}
+
+.faq-accordion summary {
+    list-style: none;
+    padding: 20px 26px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: var(--azul-pizarra);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Ocultar flecha por defecto del navegador */
+.faq-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Icono + personalizado a la derecha */
+.faq-accordion summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--rojo-retro);
+    line-height: 1;
+    transition: transform 0.25s ease, color 0.25s ease;
+    flex-shrink: 0;
+}
+
+/* Estilos cuando la pregunta está abierta */
+.faq-accordion details[open] summary {
+    background-color: var(--azul-pizarra);
+    color: var(--crema-vintage);
+}
+
+.faq-accordion details[open] summary::after {
+    content: "−";
+    color: var(--amarillo-mostaza);
+    transform: rotate(180deg);
+}
+
+.faq-accordion details p {
+    padding: 20px 26px;
+    margin: 0;
+    color: var(--azul-oscuro);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    border-top: 3px solid var(--amarillo-mostaza);
+    animation: abrirFaq 0.25s ease;
+}
+
+@keyframes abrirFaq {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE MÓVIL ================= */
+@media (max-width: 650px) {
+    .seccion-faq {
+        padding: 55px 20px;
+    }
+
+    .faq-header h2 {
+        font-size: 1.65rem;
+    }
+
+    .faq-accordion summary {
+        padding: 16px 20px;
+        font-size: 0.96rem;
+    }
+
+    .faq-accordion details p {
+        padding: 16px 20px;
+        font-size: 0.9rem;
+    }
+}

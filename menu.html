@@ -26,6 +26,11 @@
             </a>
 
             <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+
             </nav>
 
         </div>
@@ -43,6 +48,7 @@
             <button class="btn-filtro active" data-categoria="todas">Todo el Menú</button>
             <button class="btn-filtro" data-categoria="pizzas">Pizzas Artesanales</button>
             <button class="btn-filtro" data-categoria="pastas">Pastas Caseras</button>
+            <button class="btn-filtro" data-categoria="lazañas">Lazañas y Ensaladas</button>
             <button class="btn-filtro" data-categoria="bebidas">Bebidas y Postres</button>
         </div>
     </section>
@@ -192,9 +198,88 @@
                 </div>
             </article>
 
+            <article class="menu-item" data-categoria="lazañas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1797002557/images.jpg"
+                        alt="Lasagne alla Bolognese">
+                    <span class="precio-badge">$38.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Lasagne alla Bolognese</h3>
+                    <p>Es un clásico de la cocina italiana hecho con capas alternadas de pasta, ragú de carne cocido a
+                        fuego lento, salsa bechamel y queso parmesano gratinado.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="lazañas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1797003390/crepes-salados-con-ajo-cremoso-pollo-y-champi%C3%83_ones.webp"
+                        alt="Crepes Pollo Champiñones">
+                    <span class="precio-badge">$38.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Crepes Pollo Champiñones</h3>
+                    <p>Relleno de pollo y champiñosnes salteados, queso mozarella fundido y salsa blanca cremosa</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
+            <article class="menu-item" data-categoria="lazañas">
+                <div class="menu-item-img">
+                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1797003686/110152-69e14ff7a1b1fea5d3976defa9d4903a_CPK_cesar_a-hero.jpg.webp"
+                        alt="Ensalada Tradicional de Cesar">
+                    <span class="precio-badge">$31.000</span>
+                </div>
+                <div class="menu-item-info">
+                    <h3>Ensalada Tradicional de Cesar</h3>
+                    <p>Lechuga romana, crotones, queso tilsit, queso parmezano y adereso Cesar.</p>
+                    <a href="#" class="btn-pedir">Pedir</a>
+                </div>
+            </article>
+
         </div>
     </main>
-    <!-- FOOTER (Mismo cierre con tu nombre) -->
+
+    <section id="faq" class="seccion-faq">
+        <div class="faq-contenedor">
+            <div class="faq-header">
+                <span class="subtitulo-retro">Guía del Catálogo</span>
+                <h2>Preguntas Frecuentes del Menú</h2>
+            </div>
+
+            <div class="faq-accordion">
+                <details open>
+                    <summary>¿Puedo pedir una pizza mitad y mitad con dos sabores distintos?</summary>
+                    <p>Sí, en nuestras presentaciones <strong>Mediana</strong> (6 porciones) y <strong>Familiar</strong>
+                        (8 porciones) puedes combinar dos especialidades artesanales al mismo valor de la pizza de mayor
+                        precio.</p>
+                </details>
+
+                <details>
+                    <summary>¿Cómo funciona el cálculo por porción al elegir el tamaño?</summary>
+                    <p>Al tocar el botón <strong>Pedir</strong> en cualquier pizza, nuestro selector divide
+                        automáticamente el valor de la talla elegida entre sus 4, 6 u 8 porciones para que sepas
+                        exactamente cuánto cuesta cada unidad.</p>
+                </details>
+
+                <details>
+                    <summary>¿Puedo agregar ingredientes extra o quitar alguno de la receta?</summary>
+                    <p>Por supuesto. Puedes solicitar retirar cualquier ingrediente sin costo adicional o añadir extras
+                        como queso mozzarella fior di latte, jamón serrano, champiñones portobello o pepperoni madurado.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>¿Tienen opciones vegetarianas en pizzas y pastas?</summary>
+                    <p>Sí, contamos con recetas 100% vegetarianas como nuestra <strong>Margherita Clásica</strong>,
+                        <strong>Quattro Formaggi</strong> y <strong>Funghi e Tartufo</strong>, elaboradas con vegetales
+                        frescos y quesos seleccionados.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
     <footer class="footer-pizzeria">
         <div class="footer-contenedor">
             <div class="footer-col">
@@ -210,6 +295,7 @@
                     <li><a href="menu.html">Menú</a></li>
                     <li><a href="index.html#combos">Combos</a></li>
                     <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="#faq">FAQ</a></li>
                 </ul>
             </div>
 

@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // ================= FILTROS DEL MENÚ =================
   const botonesFiltro = document.querySelectorAll('.btn-filtro');
   const platos = document.querySelectorAll('.menu-item');
 
@@ -20,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ================= MODAL DE PEDIDOS Y TALLAS =================
   const modal = document.getElementById('modal-pedido');
   if (!modal) return;
 
@@ -66,7 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log("El total es: ",total)
   };
 
-  // Función reutilizable para llenar y abrir el modal desde cualquier tarjeta
   const abrirModalConTarjeta = (tarjeta) => {
     if (!tarjeta) return;
 
@@ -103,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.add('abierto');
   };
 
-  // 1. Abrir al tocar cualquier botón "Pedir" dentro de menu.html
   const botonesPedir = document.querySelectorAll('.btn-pedir');
   botonesPedir.forEach(boton => {
     if (boton.id === 'btn-confirmar-pedido') return;
@@ -115,7 +111,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-// 2. Abrir AUTOMÁTICAMENTE si el usuario viene desde index.html (?pizza=Nombre)
   const parametrosURL = new URLSearchParams(window.location.search);
   const pizzaSeleccionada = parametrosURL.get('pizza');
 
@@ -131,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Cambio de talla
   botonesTalla.forEach(botonTalla => {
     botonTalla.addEventListener('click', () => {
       botonesTalla.forEach(b => b.classList.remove('active'));
@@ -143,7 +137,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Botones + y -
   btnSumar.addEventListener('click', () => {
     cantidad++;
     modalCantidadSpan.textContent = cantidad;
@@ -158,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Cerrar modal (si no le gustó, cierra y queda viendo todo el menú)
   btnCerrar.addEventListener('click', () => {
     modal.classList.remove('abierto');
   });
@@ -169,7 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Confirmar pedido
   btnConfirmar.addEventListener('click', () => {
     const tallaActiva = document.querySelector('.btn-talla.active strong');
     const tallaTexto = esPizza && tallaActiva ? ` (${tallaActiva.textContent})` : '';
