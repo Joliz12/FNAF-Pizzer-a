@@ -1,0 +1,219 @@
+/* ================= SECCIÓN DE COMBOS (FONDO BLANCO MODERNO) ================= */
+.seccion-combos {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(31, 78, 104, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  border-top: 2px dashed rgba(31, 78, 104, 0.2);
+  border-bottom: 2px dashed rgba(31, 78, 104, 0.2);
+  padding: 72px 24px;
+}
+
+.combos-contenedor {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.combos-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.combos-tag {
+  display: inline-block;
+  background-color: var(--rojo-retro);
+  color: var(--crema-vintage);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  box-shadow: 0 3px 0 var(--borde-oscuro);
+  margin-bottom: 12px;
+}
+
+.combos-header h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.35rem;
+  color: var(--azul-pizarra);
+  margin-bottom: 8px;
+}
+
+.combos-header p {
+  color: var(--azul-oscuro);
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.combos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.combo-card {
+  background-color: var(--crema-vintage);
+  border-radius: 20px;
+  border: 3px solid var(--azul-pizarra);
+  box-shadow: 6px 6px 0px var(--azul-pizarra);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.combo-card:hover {
+  transform: translate(-2px, -4px);
+  box-shadow: 9px 10px 0px var(--azul-pizarra);
+}
+
+/* Tarjeta central protagonista */
+.combo-estrella {
+  background: linear-gradient(180deg, #fffdf8 0%, var(--crema-vintage) 100%);
+  border: 3px solid var(--rojo-retro);
+  box-shadow: 7px 7px 0px var(--amarillo-mostaza);
+  padding: 34px 26px;
+  transform: scale(1.03);
+  z-index: 2;
+}
+
+.combo-estrella:hover {
+  transform: scale(1.03) translate(-2px, -4px);
+  box-shadow: 10px 11px 0px var(--amarillo-mostaza);
+}
+
+.combo-ahorro {
+  background-color: var(--amarillo-mostaza);
+  color: var(--borde-oscuro);
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.5px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  border: 2px solid var(--borde-oscuro);
+  margin-bottom: 18px;
+}
+
+.combo-estrella .combo-ahorro {
+  background-color: var(--rojo-retro);
+  color: var(--crema-vintage);
+}
+
+.combo-img {
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  outline: 3px solid var(--azul-pizarra);
+  box-shadow: 0 8px 18px rgba(20, 54, 74, 0.18);
+  margin-bottom: 18px;
+  transition: transform 0.3s ease;
+}
+
+.combo-card:hover .combo-img {
+  transform: rotate(4deg) scale(1.04);
+}
+
+.combo-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.combo-body h3 {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--azul-pizarra);
+  font-size: 1.45rem;
+  margin-bottom: 14px;
+}
+
+.combo-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--azul-oscuro);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.combo-lista li {
+  padding-left: 22px;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.combo-lista li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--rojo-retro);
+  font-weight: 900;
+}
+
+.combo-precios {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+  border: 1.5px solid rgba(31, 78, 104, 0.15);
+}
+
+.precio-antes {
+  text-decoration: line-through;
+  color: var(--azul-oscuro);
+  opacity: 0.55;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.precio-ahora {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--rojo-retro);
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.btn-agregar-combo {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  padding: 13px 20px;
+  font-size: 1rem;
+  box-shadow: 0 4px 0 var(--borde-oscuro);
+}
+
+.btn-agregar-combo:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--borde-oscuro);
+}
+
+@media (max-width: 900px) {
+  .combos-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 32px;
+  }
+
+  .combo-estrella {
+    transform: none;
+  }
+
+  .combo-estrella:hover {
+    transform: translate(-2px, -4px);
+  }
+}

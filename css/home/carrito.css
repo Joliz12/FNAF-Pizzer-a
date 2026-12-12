@@ -229,3 +229,16 @@
   padding: 12px;
   margin-top: 4px;
 }
+
+/* ================= ANIMACIÓN BOTÓN CARRITO FLOTANTE ================= */
+@keyframes reboteCarrito {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.25) rotate(-10deg); }
+  50% { transform: scale(0.95) rotate(8deg); }
+  75% { transform: scale(1.12) rotate(-4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.carrito-flotante.animar-rebote {
+  animation: reboteCarrito 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}

@@ -36,6 +36,7 @@
                     <li><a href="menu.html">Menú</a></li>
                     <li><a href="index.html#combos">Combos</a></li>
                     <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
                 </ul>
             </nav>
 
@@ -139,6 +140,93 @@
 
             <div class="contenedor-ver-menu">
                 <a href="menu.html" class="btn-ver-menu">Ver el Menú</a>
+            </div>
+        </section>
+
+        <section id="combos" class="seccion-combos">
+            <div class="combos-contenedor">
+                <div class="combos-header">
+                    <span class="combos-tag">PROMOCIONES DE LA CASA</span>
+                    <h2>Combos Artesanales</h2>
+                    <p>Armados para compartir, con bebidas incluidas y envío gratis en combos familiares.</p>
+                </div>
+
+                <div class="combos-grid">
+                    <!-- Combo 1 -->
+                    <article class="combo-card">
+                        <span class="combo-ahorro">AHORRAS $10.000</span>
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429575/photo-1593560708920-61dd98c46a4e.avif"
+                            alt="Combo Dúo Tradicional" class="combo-img">
+                        <div class="combo-body">
+                            <h3>Combo Dúo Clásico</h3>
+                            <ul class="combo-lista">
+                                <li>1 Pizza Mediana (6 porciones) a elección</li>
+                                <li>2 Bebidas refrescantes (400 ml)</li>
+                                <li>1 Porción de pan de ajo artesanal</li>
+                            </ul>
+                            <div class="combo-precios">
+                                <span class="precio-antes">$62.000</span>
+                                <span class="precio-ahora">$52.000</span>
+                            </div>
+                            <button type="button" class="btn-pedir btn-agregar-combo" data-id="combo-duo-clasico"
+                                data-nombre="Combo Dúo Clásico" data-detalle="1 Mediana + 2 Bebidas + Pan de ajo"
+                                data-precio="52000"
+                                data-img="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429575/photo-1593560708920-61dd98c46a4e.avif">
+                                Agregar Combo
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Combo 2 (Destacado) -->
+                    <article class="combo-card combo-estrella">
+                        <span class="combo-ahorro">MÁS PEDIDO · AHORRAS $18.000</span>
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429520/photo-1565299624946-b28f40a0ae38.avif"
+                            alt="Combo Familiar FNAF" class="combo-img">
+                        <div class="combo-body">
+                            <h3>Combo Familiar FNAF</h3>
+                            <ul class="combo-lista">
+                                <li>2 Pizzas Familiares (16 porciones en total)</li>
+                                <li>1 Gaseosa 1.5 Litros</li>
+                                <li>Envío a domicilio incluido</li>
+                            </ul>
+                            <div class="combo-precios">
+                                <span class="precio-antes">$116.000</span>
+                                <span class="precio-ahora">$98.000</span>
+                            </div>
+                            <button type="button" class="btn-pedir btn-agregar-combo" data-id="combo-familiar-fnaf"
+                                data-nombre="Combo Familiar FNAF" data-detalle="2 Familiares + Gaseosa 1.5L"
+                                data-precio="98000"
+                                data-img="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429520/photo-1565299624946-b28f40a0ae38.avif">
+                                Agregar Combo
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Combo 3 -->
+                    <article class="combo-card">
+                        <span class="combo-ahorro">AHORRAS $8.000</span>
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429481/photo-1571407970349-bc81e7e96d47.avif"
+                            alt="Combo Noche Italiana" class="combo-img">
+                        <div class="combo-body">
+                            <h3>Noche Italiana</h3>
+                            <ul class="combo-lista">
+                                <li>1 Pizza Mediana Prosciutto o Tartufo</li>
+                                <li>1 Lasaña artesanal al horno</li>
+                                <li>2 Bebidas refrescantes</li>
+                            </ul>
+                            <div class="combo-precios">
+                                <span class="precio-antes">$74.000</span>
+                                <span class="precio-ahora">$66.000</span>
+                            </div>
+                            <button type="button" class="btn-pedir btn-agregar-combo" data-id="combo-noche-italiana"
+                                data-nombre="Noche Italiana" data-detalle="1 Mediana + 1 Lasaña + 2 Bebidas"
+                                data-precio="66000"
+                                data-img="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429481/photo-1571407970349-bc81e7e96d47.avif">
+                                Agregar Combo
+                            </button>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -322,7 +410,7 @@
         </div>
     </footer>
 
-<!-- BOTÓN FLOTANTE DEL CARRITO -->
+    <!-- BOTÓN FLOTANTE DEL CARRITO -->
     <button type="button" id="btn-abrir-carrito" class="carrito-flotante" aria-label="Ver carrito">
         🛒 <span id="carrito-contador" class="carrito-badge">0</span>
     </button>

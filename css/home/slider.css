@@ -1,9 +1,11 @@
+/* ================= SLIDER HERO (PC MEJORADO + MÓVIL INTACTO) ================= */
 .slider {
     width: 100%;
     height: 580px;
     position: relative;
     overflow: hidden;
     background-color: var(--azul-oscuro);
+    border-bottom: 5px solid var(--amarillo-mostaza);
 }
 
 .slide {
@@ -11,51 +13,95 @@
     height: 100%;
     position: relative;
     display: none;
-    animation: fadeSlide 0.5s ease-in-out;
+    background-color: var(--azul-oscuro);
 }
 
-@keyframes fadeSlide {
-    from { opacity: 0.7; }
-    to { opacity: 1; }
-}
-
+/* Zoom suave en la foto al entrar el slide */
 .slide img {
-    width: 55%;
+    width: 60%;
     height: 100%;
     object-fit: cover;
+    animation: zoomFotoHero 5s ease-out forwards;
 }
 
+@keyframes zoomFotoHero {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+}
+
+/* Panel derecho con corte diagonal sobre la imagen y textura vintage */
 .contenido {
-    width: 45%;
+    width: 46%;
+    margin-left: -6%;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
     background-color: var(--azul-pizarra);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
     color: var(--crema-vintage);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 50px;
+    padding: 50px 55px 50px 80px;
     box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+}
+
+/* Etiqueta decorativa automática encima del título en PC */
+.contenido::before {
+    content: "★ HORNO ARTESANAL ★";
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    border: 2px solid currentColor;
+    opacity: 0.9;
 }
 
 .contenido h1, 
 .contenido h2 {
-    font-size: 2.4rem;
-    margin-bottom: 15px;
-    line-height: 1.2;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.75rem;
+    margin-bottom: 16px;
+    line-height: 1.12;
     letter-spacing: 0.5px;
+    animation: subirTextoHero 0.45s ease-out;
 }
 
 .contenido p {
-    font-size: 1.05rem;
-    line-height: 1.6;
-    max-width: 420px;
-    margin-bottom: 22px;
+    font-size: 1.06rem;
+    line-height: 1.65;
+    max-width: 410px;
+    margin-bottom: 26px;
+    opacity: 0.95;
+    animation: subirTextoHero 0.55s ease-out;
 }
 
+@keyframes subirTextoHero {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Variantes de color por slide */
 .contenido.a {
     background-color: var(--amarillo-mostaza);
+    background-image: radial-gradient(rgba(20, 54, 74, 0.1) 1.5px, transparent 1.5px);
     color: var(--azul-oscuro);
+}
+
+.contenido.a h1,
+.contenido.a h2 {
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
 }
 
 .contenido.b {
@@ -63,22 +109,35 @@
     color: #ffffff;
 }
 
+.contenido.b h1,
+.contenido.b h2 {
+    text-shadow: 2px 2px 0px var(--borde-oscuro);
+}
+
 .contenido.c {
     background-color: var(--azul-pizarra); 
     color: var(--crema-vintage);
 }
 
+.contenido.c h1,
+.contenido.c h2 {
+    color: var(--amarillo-mostaza);
+    text-shadow: 2px 2px 0px var(--borde-oscuro);
+}
+
+/* Botones de navegación más limpios */
 .prev, .next {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     z-index: 10;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background-color: rgba(20, 54, 74, 0.65); 
+    background-color: rgba(20, 54, 74, 0.78); 
     color: var(--crema-vintage);
     border: 2px solid var(--amarillo-mostaza);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     font-size: 20px;
     display: flex;
     align-items: center;
@@ -87,20 +146,16 @@
     transition: all 0.25s ease;
 }
 
-.prev {
-    left: 18px;
-}
-
-.next {
-    right: 18px;
-}
+.prev { left: 22px; }
+.next { right: 22px; }
 
 .prev:hover, .next:hover {
     background-color: var(--amarillo-mostaza);
     color: var(--azul-oscuro);
-    transform: translateY(-50%) scale(1.08);
+    transform: translateY(-50%) scale(1.1);
 }
 
+/* ================= MÓVIL (INTACTO COMO TE GUSTA) ================= */
 @media (max-width: 768px) {
     .slider {
         height: 440px;
@@ -108,6 +163,7 @@
 
     .slide img {
         width: 100%;
+        animation: none;
     }
 
     .contenido,
@@ -118,15 +174,23 @@
         top: 0;
         left: 0;
         width: 100%;
-        height: 100%;       
+        height: 100%;
+        margin-left: 0;
+        clip-path: none;
         background: linear-gradient(to top, rgba(17, 34, 45, 0.85), rgba(17, 34, 45, 0.45));
         color: #ffffff;
         padding: 25px 55px;
     }
 
+    .contenido::before {
+        display: none;
+    }
+
     .contenido h1,
     .contenido h2 {
         font-size: 1.75rem;
+        color: #ffffff;
+        text-shadow: none;
     }
 
     .contenido p {

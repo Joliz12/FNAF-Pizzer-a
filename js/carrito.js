@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (totalSpan) totalSpan.textContent = formatearPesos(totalFinal);
   };
 
-  // Función global llamada desde menu.js al confirmar en el modal
+  // Función global llamada desde menu.js e index.js
   window.agregarAlCarrito = (nuevoProducto) => {
     const existente = carrito.find(item => item.id === nuevoProducto.id);
 
@@ -130,6 +130,13 @@ document.addEventListener('DOMContentLoaded', () => {
     guardarCarrito();
     renderizarCarrito();
     window.mostrarToast('¡Agregado al pedido!', `${nuevoProducto.cantidad}x ${nuevoProducto.nombre}`);
+
+    // Dispara la animación de rebote en el botón flotante
+    if (btnAbrir) {
+      btnAbrir.classList.remove('animar-rebote');
+      void btnAbrir.offsetWidth; // Reinicia la animación si agregan rápido
+      btnAbrir.classList.add('animar-rebote');
+    }
   };
 
   // Sumar o restar unidades dentro del carrito
@@ -168,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Finalizar pedido con comprobante visual y número de orden
-if (btnFinalizar) {
+  if (btnFinalizar) {
     btnFinalizar.addEventListener('click', () => {
       const inputNombre = document.getElementById('cliente-nombre');
       const inputDireccion = document.getElementById('cliente-direccion');
@@ -194,7 +201,7 @@ if (btnFinalizar) {
       }).join('\n');
 
       // 2. Construir el mensaje y enlace oficial de WhatsApp
-      const telefonoPizzeria = '573043221861'; // <-- Cambia por tu número con código de país (57)
+      const telefonoPizzeria = '573043221861';
       const mensajeWhatsApp =
         `🍕 *NUEVO PEDIDO - FNAF PIZZERÍA* 🍕\n` +
         `*Orden:* #${numeroOrden}\n` +

@@ -25,21 +25,39 @@ function pausarAutoPlay() {
     clearInterval(autoPlay);
 }
 
-sliderContainer.addEventListener('touchstart', pausarAutoPlay, { passive: true });
-sliderContainer.addEventListener('touchend', iniciarAutoPlay);
+if (sliderContainer) {
+    sliderContainer.addEventListener('touchstart', pausarAutoPlay, { passive: true });
+    sliderContainer.addEventListener('touchend', iniciarAutoPlay);
 
-sliderContainer.addEventListener('mouseenter', pausarAutoPlay);
-sliderContainer.addEventListener('mouseleave', iniciarAutoPlay);
+    sliderContainer.addEventListener('mouseenter', pausarAutoPlay);
+    sliderContainer.addEventListener('mouseleave', iniciarAutoPlay);
 
-next.addEventListener('click', () => {
-    mostrarSlide(indice + 1);
+    next.addEventListener('click', () => {
+        mostrarSlide(indice + 1);
+        iniciarAutoPlay();
+    });
+
+    prev.addEventListener('click', () => {
+        mostrarSlide(indice - 1);
+        iniciarAutoPlay();
+    });
+
+    mostrarSlide(0);
     iniciarAutoPlay();
-});
+}
 
-prev.addEventListener('click', () => {
-    mostrarSlide(indice - 1);
-    iniciarAutoPlay();
-});
+// ================= BOTONES DE COMBOS AL CARRITO =================
+document.querySelectorAll('.btn-agregar-combo').forEach(boton => {
+    boton.addEventListener('click', () => {
+        if (typeof window.agregarAlCarrito !== 'function') return;
 
-mostrarSlide(0);
-iniciarAutoPlay();
+        window.agregarAlCarrito({
+            id: boton.dataset.id,
+            nombre: boton.dataset.nombre,
+            talla: boton.dataset.detalle,
+            precio: parseInt(boton.dataset.precio, 10),
+            cantidad: 1,
+            imagen: boton.dataset.img
+        });
+    });
+});

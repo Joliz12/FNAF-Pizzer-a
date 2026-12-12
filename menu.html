@@ -25,12 +25,19 @@
                 </div>
             </a>
 
-            <nav class="nav-menu">
-                <ul class="nav-links">
-                    <li><a href="index.html" class="active">Inicio</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                </ul>
+            <!-- Botón hamburguesa solo visible en móviles -->
+            <button type="button" id="btn-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú">
+                ☰
+            </button>
 
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#combos">Combos</a></li>
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
+                    <li><a href="menu.html#faq">FAQ</a></li>
+
+                </ul>
             </nav>
 
         </div>
@@ -441,6 +448,8 @@
             </div>
         </aside>
     </div>
+
+    <div id="toast-container" class="toast-container"></div>
 
     <script src="js/menu.js"></script>
     <script src="js/carrito.js"></script>
