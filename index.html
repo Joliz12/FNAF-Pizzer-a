@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FNAF Pizzería | Recetas Tradicionales</title>
-    <meta name="description" content="Pizzas artesanales con masa madre fermentada por 48 horas, ingredientes frescos y el toque tradicional de la casa en Barranquilla. ¡Pide directo por WhatsApp!">
+    <meta name="description"
+        content="Pizzas artesanales con masa madre fermentada por 48 horas, ingredientes frescos y el toque tradicional de la casa en Barranquilla. ¡Pide directo por WhatsApp!">
     <meta name="theme-color" content="#14364a">
 
     <link rel="icon" type="image/png" href="./img/favicon.png?v=3">
@@ -14,21 +15,27 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FNAF Pizzería">
     <meta property="og:title" content="FNAF Pizzería — Recetas Tradicionales">
-    <meta property="og:description" content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. Arma tu pedido online y recíbelo rápido.">
-    <meta property="og:image" content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
+    <meta property="og:description"
+        content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. Arma tu pedido online y recíbelo rápido.">
+    <meta property="og:image"
+        content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://joliz12.github.io/FNAF-Pizzeria/">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="FNAF Pizzería — Recetas Tradicionales">
-    <meta name="twitter:description" content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. ¡Pide directo por WhatsApp!">
-    <meta name="twitter:image" content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
+    <meta name="twitter:description"
+        content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. ¡Pide directo por WhatsApp!">
+    <meta name="twitter:image"
+        content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -324,65 +331,143 @@
             </div>
         </section>
 
-        <section id="resenas" class="seccion-resenas">
+        <section class="seccion-resenas" id="resenas">
             <div class="resenas-contenedor">
-
                 <div class="resenas-header">
-                    <span class="etiqueta-resenas">Opiniones Reales</span>
-                    <h2>Lo que dicen nuestros clientes</h2>
+                    <span class="badge-resenas"><i class="fa-solid fa-camera-retro"></i> Muro de Clientes</span>
+                    <h2>Lo que dicen en la mesa</h2>
+                    <p>Historias reales de quienes ya probaron nuestra masa madre artesanal en Barranquilla.</p>
+                    <button type="button" id="btn-abrir-resena" class="btn-pedir">
+                        <i class="fa-solid fa-star"></i> Dejar mi reseña
+                    </button>
                 </div>
 
-                <div class="resenas-grid">
+                <!-- Muro de tarjetas Polaroid -->
+                <!-- Muro de tarjetas Polaroid -->
+                <div class="muro-polaroid" id="muro-polaroid"></div>
 
-                    <article class="resena-card">
-                        <div class="resena-estrellas">★★★★★</div>
-                        <p class="resena-texto">
-                            "La masa es otra cosa, súper ligera y con ese borde crujiente de horno tradicional. La
-                            Prosciutto e Rucola es mi favorita fija de los fines de semana."
-                        </p>
-                        <div class="resena-autor">
-                            <div class="autor-avatar">CM</div>
-                            <div>
-                                <h4>Carlos Mendoza</h4>
-                                <span>Cliente frecuente</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="resena-card">
-                        <div class="resena-estrellas">★★★★★</div>
-                        <p class="resena-texto">
-                            "Se nota que usan ingredientes frescos de verdad. Pedimos la Diavola Artesanal y llegó
-                            calientita, con el punto exacto de picante y queso derretido."
-                        </p>
-                        <div class="resena-autor">
-                            <div class="autor-avatar">VR</div>
-                            <div>
-                                <h4>Valeria Rojas</h4>
-                                <span>Pedido a domicilio</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="resena-card">
-                        <div class="resena-estrellas">★★★★★</div>
-                        <p class="resena-texto">
-                            "Un sabor artesanal que no se encuentra fácil. La atención es excelente y el detalle de la
-                            presentación hace que quieras volver a pedir."
-                        </p>
-                        <div class="resena-autor">
-                            <div class="autor-avatar">AG</div>
-                            <div>
-                                <h4>Andrés Gómez</h4>
-                                <span>Amante de la pizza</span>
-                            </div>
-                        </div>
-                    </article>
-
+                <!-- Botón Ver más / Minimizar (se muestra solo si hay más de 4 reseñas) -->
+                <div class="resenas-toggle-box" id="resenas-toggle-box" style="display: none;">
+                    <button type="button" id="btn-toggle-resenas" class="btn-toggle-resenas">
+                        <i class="fa-solid fa-chevron-down"></i> Ver todas las reseñas
+                    </button>
                 </div>
-
             </div>
         </section>
+
+        <!-- Modal Formulario Rápido de Reseña -->
+        <div class="modal-resena-overlay" id="modal-resena" aria-hidden="true">
+            <div class="modal-resena-card">
+                <button type="button" class="cerrar-modal-resena" id="btn-cerrar-resena" aria-label="Cerrar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <h2>¡Cuéntanos qué tal estuvo!</h2>
+                <p class="sub-modal-resena">Tu opinión queda publicada al instante en nuestro muro.</p>
+
+                <form id="form-resena" class="form-resena">
+                    <!-- Selector interactivo de estrellas -->
+                    <div class="grupo-estrellas">
+                        <label>Tu calificación:</label>
+                        <div class="estrellas-selector" id="estrellas-selector">
+                            <button type="button" data-valor="1" class="estrella-btn active"><i
+                                    class="fa-solid fa-star"></i></button>
+                            <button type="button" data-valor="2" class="estrella-btn active"><i
+                                    class="fa-solid fa-star"></i></button>
+                            <button type="button" data-valor="3" class="estrella-btn active"><i
+                                    class="fa-solid fa-star"></i></button>
+                            <button type="button" data-valor="4" class="estrella-btn active"><i
+                                    class="fa-solid fa-star"></i></button>
+                            <button type="button" data-valor="5" class="estrella-btn active"><i
+                                    class="fa-solid fa-star"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="campo-resena">
+                        <label for="resena-nombre">Tu nombre</label>
+                        <input type="text" id="resena-nombre" placeholder="Ej. Camilo Mendoza" maxlength="35" required>
+                    </div>
+
+                    <div class="campo-resena">
+                        <label for="resena-plato">¿Qué pediste?</label>
+                        <select id="resena-plato">
+                            <option value="Diavola Artesanal">Diavola Artesanal</option>
+                            <option value="Pizza Mitad y Mitad">Pizza Mitad y Mitad</option>
+                            <option value="Prosciutto e Rucola">Prosciutto e Rucola</option>
+                            <option value="Funghi e Tartufo">Funghi e Tartufo</option>
+                            <option value="Capricciosa Tradicional">Capricciosa Tradicional</option>
+                            <option value="Margherita Clásica">Margherita Clásica</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-resena">
+                        <label for="resena-comentario">Tu comentario</label>
+                        <textarea id="resena-comentario" rows="3" maxlength="160"
+                            placeholder="Cuéntanos sobre el sabor, la masa o la atención..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-pedir btn-enviar-resena">
+                        <i class="fa-solid fa-paper-plane"></i> Publicar en el Muro
+                    </button>
+                </form>
+            </div>
+        </div>
+        <!-- ================= SECCIÓN UBICACIONES / SEDES ================= -->
+        <section class="ubicaciones-wrapper" id="ubicaciones">
+            <div class="ubicaciones-header">
+                <span class="subtitulo-sedes">Visítanos o pide a domicilio</span>
+                <h2>Nuestras Sedes en Barranquilla</h2>
+                <p>Elige tu punto más cercano para disfrutar nuestras pizzas recién salidas del horno.</p>
+            </div>
+
+            <div class="ubicaciones-grid">
+                <!-- Columna de Tarjetas de Sedes -->
+                <div class="sedes-lista">
+                    <!-- Sede 1 (Activa por defecto) -->
+                    <article class="sede-card activa"
+                        data-mapa="https://www.google.com/maps?q=Alto+Prado+Barranquilla+Colombia&output=embed"
+                        data-link="https://www.google.com/maps/search/?api=1&query=Alto+Prado+Barranquilla+Colombia">
+                        <div class="sede-badge">Sede Principal</div>
+                        <h3><i class="fa-solid fa-location-dot"></i> Sede Alto Prado</h3>
+                        <p class="sede-dir">Cra. 53 # 75 - 42, Barranquilla</p>
+                        <p class="sede-hora"><i class="fa-regular fa-clock"></i> Mar - Dom: 12:00 PM - 10:30 PM</p>
+                        <div class="sede-acciones">
+                            <span class="btn-ver-mapa-tab">Ver en el mapa</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Alto+Prado+Barranquilla+Colombia"
+                                target="_blank" rel="noopener" class="btn-como-llegar">
+                                Cómo llegar <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Sede 2 -->
+                    <article class="sede-card"
+                        data-mapa="https://www.google.com/maps?q=Buenavista+Barranquilla+Colombia&output=embed"
+                        data-link="https://www.google.com/maps/search/?api=1&query=Buenavista+Barranquilla+Colombia">
+                        <div class="sede-badge">Sede Norte</div>
+                        <h3><i class="fa-solid fa-location-dot"></i> Sede Villa Carolina / Norte</h3>
+                        <p class="sede-dir">Calle 93 # 71 - 15, Barranquilla</p>
+                        <p class="sede-hora"><i class="fa-regular fa-clock"></i> Mar - Dom: 12:00 PM - 10:30 PM</p>
+                        <div class="sede-acciones">
+                            <span class="btn-ver-mapa-tab">Ver en el mapa</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Buenavista+Barranquilla+Colombia"
+                                target="_blank" rel="noopener" class="btn-como-llegar">
+                                Cómo llegar <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Columna del Mapa Interactivo -->
+                <div class="mapa-contenedor">
+                    <iframe id="iframe-mapa-sede"
+                        src="https://www.google.com/maps?q=Alto+Prado+Barranquilla+Colombia&output=embed" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" title="Ubicación FNAF Pizzería en Barranquilla">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
 
         <section id="faq" class="seccion-faq">
             <div class="faq-contenedor">

@@ -1,0 +1,488 @@
+/* ================= CONSTRUCTOR PIZZA MITAD Y MITAD (ESTILO RETRO) ================= */
+.banner-mitad-mitad {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto 42px;
+    background: linear-gradient(135deg, var(--crema-vintage) 0%, #fffdf8 100%);
+    color: var(--azul-oscuro);
+    border-radius: 22px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border: 3px solid var(--azul-oscuro);
+    box-shadow: 6px 6px 0px var(--amarillo-mostaza);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-mitad-mitad::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1.5px dashed rgba(20, 54, 74, 0.22);
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.badge-nuevo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--rojo-retro);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 13px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 8px rgba(201, 59, 43, 0.25);
+}
+
+.banner-mitad-info h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.55rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+}
+
+.banner-mitad-info p {
+    font-size: 0.94rem;
+    color: var(--azul-pizarra);
+    max-width: 600px;
+}
+
+.banner-mitad-mitad .btn-pedir,
+.footer-modal-mitad .btn-pedir {
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+    border: 0 !important;
+    outline: none !important;
+    padding: 12px 28px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(201, 59, 43, 0.28);
+}
+
+/* ================= MODAL CONSTRUCTOR ================= */
+.modal-mitad-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 34, 46, 0.8);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-mitad-overlay.activo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-mitad-card {
+    background-color: var(--crema-vintage);
+    border: 3px solid var(--azul-oscuro);
+    border-radius: 26px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 28px 26px 24px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+    transform: translateY(24px) scale(0.95);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-mitad-overlay.activo .modal-mitad-card {
+    transform: translateY(0) scale(1);
+}
+
+.cerrar-modal-mitad {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #ffffff;
+    border: 2px solid var(--azul-oscuro);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--azul-oscuro);
+    font-size: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s ease;
+}
+
+.cerrar-modal-mitad:hover {
+    background: var(--rojo-retro);
+    border-color: var(--rojo-retro);
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+.modal-mitad-card h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--azul-oscuro);
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+}
+
+.sub-modal-mitad {
+    color: var(--azul-pizarra);
+    font-size: 0.84rem;
+    margin-bottom: 16px;
+}
+
+/* Vista previa circular con CORTE DIAGONAL */
+.preview-pizza-doble {
+    position: relative;
+    width: 175px;
+    height: 175px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 5px solid var(--azul-oscuro);
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(20, 54, 74, 0.24),
+        0 0 0 4px var(--amarillo-mostaza);
+}
+
+.preview-pizza-doble img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+.preview-pizza-doble .mitad-izq {
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.preview-pizza-doble .mitad-der {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* Línea diagonal dorada que divide ambas mitades */
+.linea-division {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 145%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rojo-retro), var(--amarillo-mostaza), var(--rojo-retro));
+    transform: translate(-50%, -50%) rotate(-45deg);
+    z-index: 3;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Selectores de sabores */
+.selectores-mitades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.campo-mitad {
+    background-color: #ffffff;
+    padding: 11px 13px;
+    border-radius: 16px;
+    border: 2px solid rgba(20, 54, 74, 0.16);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo-mitad:focus-within {
+    border-color: var(--amarillo-mostaza);
+    box-shadow: 0 6px 14px rgba(20, 54, 74, 0.08);
+}
+
+.campo-mitad label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--rojo-retro);
+    margin-bottom: 6px;
+}
+
+.campo-mitad select {
+    width: 100%;
+    padding: 8px 28px 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(31, 78, 104, 0.22);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--azul-oscuro);
+    background-color: var(--crema-vintage);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314364a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.campo-mitad select:focus {
+    outline: none;
+    border-color: var(--azul-oscuro);
+}
+
+/* ================= TALLAS Y ADICIONALES MITAD Y MITAD ================= */
+.bloque-mitad-opciones {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.titulo-opcion-mitad {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--azul-oscuro);
+    margin-bottom: 8px;
+}
+
+.tallas-mitad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.btn-talla-mitad {
+    background-color: #ffffff;
+    border: 2px solid rgba(20, 54, 74, 0.18);
+    border-radius: 12px;
+    padding: 8px 6px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.btn-talla-mitad strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--azul-oscuro);
+}
+
+.btn-talla-mitad span {
+    font-size: 0.72rem;
+    color: var(--azul-pizarra);
+}
+
+.btn-talla-mitad.active {
+    background-color: var(--azul-oscuro);
+    border-color: var(--amarillo-mostaza);
+    box-shadow: 0 4px 10px rgba(20, 54, 74, 0.2);
+}
+
+.btn-talla-mitad.active strong {
+    color: var(--amarillo-mostaza);
+}
+
+.btn-talla-mitad.active span {
+    color: #ffffff;
+}
+
+.extras-mitad-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.extra-mitad-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #ffffff;
+    border: 1.5px solid rgba(20, 54, 74, 0.16);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--azul-oscuro);
+    cursor: pointer;
+}
+
+.extra-mitad-item input[type="checkbox"] {
+    accent-color: var(--rojo-retro);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* Footer del modal estilo ticket de orden */
+.footer-modal-mitad {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 14px 18px;
+    border: 2px dashed rgba(20, 54, 74, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.precio-mitad-box {
+    text-align: left;
+}
+
+.precio-mitad-box span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--azul-pizarra);
+}
+
+.precio-mitad-box strong {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: var(--rojo-retro);
+    line-height: 1.1;
+}
+
+.controles-final-mitad {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cantidad-mitad-box {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--crema-vintage);
+    border: 2px solid var(--azul-oscuro);
+    border-radius: 50px;
+    padding: 4px 10px;
+    gap: 10px;
+}
+
+.cantidad-mitad-box button {
+    background: none;
+    border: none;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--azul-oscuro);
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+}
+
+.cantidad-mitad-box span {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--azul-oscuro);
+}
+
+/* ================= ANIMACIÓN PLATO VOLANDO AL CARRITO ================= */
+.plato-volador {
+    position: fixed;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--azul-oscuro);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35),
+        0 0 0 3px var(--amarillo-mostaza);
+    z-index: 9999;
+    pointer-events: none;
+    transition: transform 0.78s cubic-bezier(0.34, 1.35, 0.64, 1),
+        opacity 0.78s ease;
+}
+
+@keyframes pulsoCarrito {
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.3) rotate(-10deg);
+    }
+
+    70% {
+        transform: scale(0.92) rotate(6deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.carrito-pulso {
+    animation: pulsoCarrito 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ================= RESPONSIVE MÓVIL ================= */
+@media (max-width: 680px) {
+    .banner-mitad-mitad {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px 20px;
+    }
+
+    .selectores-mitades {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-modal-mitad {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .precio-mitad-box {
+        text-align: center;
+    }
+
+    .controles-final-mitad {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .footer-modal-mitad .btn-pedir {
+        flex: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .banner-mitad-mitad {
+        flex-direction: column;
+        text-align: center;
+        padding: 22px 18px;
+        width: calc(100% - 36px);
+        margin: 0 auto 32px;
+
+    }
+
+    .extras-mitad-grid {
+        grid-template-columns: 1fr;
+    }
+}

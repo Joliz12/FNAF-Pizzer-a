@@ -4,6 +4,7 @@
 @import url("../css/home/tarjetas.css");
 @import url("../css/home/combo.css");
 @import url("../css/home/historia.css");
+@import url("../css/home/sedes.css");
 @import url("../css/home/footer.css");
 @import url("../css/home/resenas.css");
 @import url("../css/home/faq.css");
@@ -11,6 +12,7 @@
 /* menu */
 @import url("../css/menu/menu.css");
 @import url("../css/menu/modal-menu.css");
+@import url("../css/menu/mitades.css");
 
 
 :root {

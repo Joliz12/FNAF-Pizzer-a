@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FNAF Pizzería | Recetas Tradicionales</title>
-    <meta name="description" content="Pizzas artesanales con masa madre fermentada por 48 horas, ingredientes frescos y el toque tradicional de la casa en Barranquilla. ¡Pide directo por WhatsApp!">
+    <meta name="description"
+        content="Pizzas artesanales con masa madre fermentada por 48 horas, ingredientes frescos y el toque tradicional de la casa en Barranquilla. ¡Pide directo por WhatsApp!">
     <meta name="theme-color" content="#14364a">
 
     <link rel="icon" type="image/png" href="./img/favicon.png?v=3">
@@ -14,21 +15,27 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FNAF Pizzería">
     <meta property="og:title" content="FNAF Pizzería — Recetas Tradicionales">
-    <meta property="og:description" content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. Arma tu pedido online y recíbelo rápido.">
-    <meta property="og:image" content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
+    <meta property="og:description"
+        content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. Arma tu pedido online y recíbelo rápido.">
+    <meta property="og:image"
+        content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://joliz12.github.io/FNAF-Pizzeria/">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="FNAF Pizzería — Recetas Tradicionales">
-    <meta name="twitter:description" content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. ¡Pide directo por WhatsApp!">
-    <meta name="twitter:image" content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
+    <meta name="twitter:description"
+        content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. ¡Pide directo por WhatsApp!">
+    <meta name="twitter:image"
+        content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -75,7 +82,7 @@
         </div>
     </section>
 
-    <!-- BUSCADOR FLOTANTE ENTRE EL HEADER Y EL CATÁLOGO -->
+    <!-- BUSCADOR FLOTANTE -->
     <div class="buscador-menu-wrapper">
         <div class="buscador-caja">
             <span class="buscador-icono">🔍</span>
@@ -86,7 +93,110 @@
         </div>
         <p id="contador-resultados-menu" class="contador-resultados-menu"></p>
     </div>
+    <!-- Banner disparador del Constructor Mitad y Mitad -->
+    <div class="banner-mitad-mitad">
+        <div class="banner-mitad-info">
+            <span class="badge-nuevo"><i class="fa-solid fa-pizza-slice"></i> Personaliza</span>
+            <h3>¿No te decides por un solo sabor?</h3>
+            <p>Arma tu pizza artesanal <strong>Mitad y Mitad</strong> combinando tus dos especialidades favoritas.</p>
+        </div>
+        <button type="button" id="btn-abrir-mitad" class="btn-pedir">
+            ¡Pide Ya! Mitad y Mitad
+        </button>
+    </div>
 
+<!-- Modal Constructor Mitad y Mitad -->
+<div class="modal-mitad-overlay" id="modal-mitad" aria-hidden="true">
+    <div class="modal-mitad-card">
+        <button type="button" class="cerrar-modal-mitad" id="btn-cerrar-mitad" aria-label="Cerrar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Arma tu Pizza Mitad y Mitad</h2>
+        <br>
+
+        <!-- Vista previa circular dividida en diagonal -->
+        <div class="preview-pizza-doble" id="preview-pizza-doble">
+            <img id="img-mitad-izq" class="mitad-izq" src="" alt="Mitad 1">
+            <img id="img-mitad-der" class="mitad-der" src="" alt="Mitad 2">
+            <span class="linea-division"></span>
+        </div>
+
+        <!-- Selectores de Sabores (se llenan automáticamente desde tu carta) -->
+        <div class="selectores-mitades">
+            <div class="campo-mitad">
+                <label for="select-mitad-1"><i class="fa-solid fa-1"></i> Primera Mitad</label>
+                <select id="select-mitad-1"></select>
+            </div>
+
+            <div class="campo-mitad">
+                <label for="select-mitad-2"><i class="fa-solid fa-2"></i> Segunda Mitad</label>
+                <select id="select-mitad-2"></select>
+            </div>
+        </div>
+
+        <!-- Selector de Talla (mismos factores que tus pizzas individuales) -->
+        <div class="bloque-mitad-opciones">
+            <span class="titulo-opcion-mitad">Elige el tamaño</span>
+            <div class="tallas-mitad-grid" id="tallas-mitad-grid">
+                <button type="button" class="btn-talla-mitad active" data-factor="1" data-porciones="4">
+                    <strong>Personal</strong>
+                    <span>4 porciones</span>
+                </button>
+                <button type="button" class="btn-talla-mitad" data-factor="1.45" data-porciones="6">
+                    <strong>Mediana</strong>
+                    <span>6 porciones</span>
+                </button>
+                <button type="button" class="btn-talla-mitad" data-factor="1.85" data-porciones="8">
+                    <strong>Familiar</strong>
+                    <span>8 porciones</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Adicionales / Extras -->
+        <div class="bloque-mitad-opciones">
+            <span class="titulo-opcion-mitad">Adicionales (toda la pizza)</span>
+            <div class="extras-mitad-grid" id="extras-mitad-grid">
+                <label class="extra-mitad-item">
+                    <input type="checkbox" class="check-extra-mitad" value="Borde de Queso" data-precio="6000">
+                    <span>Borde de Queso (+$6.000)</span>
+                </label>
+                <label class="extra-mitad-item">
+                    <input type="checkbox" class="check-extra-mitad" value="Extra Mozzarella" data-precio="5000">
+                    <span>Extra Mozzarella (+$5.000)</span>
+                </label>
+                <label class="extra-mitad-item">
+                    <input type="checkbox" class="check-extra-mitad" value="Tocineta Crispy" data-precio="5500">
+                    <span>Tocineta Crispy (+$5.500)</span>
+                </label>
+                <label class="extra-mitad-item">
+                    <input type="checkbox" class="check-extra-mitad" value="Miel Picante" data-precio="3000">
+                    <span>Miel Picante (+$3.000)</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Footer estilo ticket con cantidad + total -->
+        <div class="footer-modal-mitad">
+            <div class="precio-mitad-box">
+                <span id="detalle-porcion-mitad">4 porciones • $8.500 c/u</span>
+                <strong id="precio-mitad-total">$34.000</strong>
+            </div>
+
+            <div class="controles-final-mitad">
+                <div class="cantidad-mitad-box">
+                    <button type="button" id="btn-restar-mitad">-</button>
+                    <span id="cantidad-mitad-span">1</span>
+                    <button type="button" id="btn-sumar-mitad">+</button>
+                </div>
+                <button type="button" id="btn-agregar-mitad" class="btn-pedir">
+                    <i class="fa-solid fa-cart-plus"></i> ¡Pide Ya!
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
     <!-- CATÁLOGO DE PLATOS -->
     <main class="menu-catalogo">
         <div class="menu-grid">

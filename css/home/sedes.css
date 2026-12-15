@@ -1,0 +1,180 @@
+/* ================= SECCIÓN UBICACIONES / SEDES ================= */
+.ubicaciones-wrapper {
+    background-color: #ffffff;
+    padding: 70px 8%;
+}
+
+.ubicaciones-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.subtitulo-sedes {
+    display: inline-block;
+    background-color: var(--azul-oscuro);
+    color: var(--amarillo-mostaza);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.ubicaciones-header h2 {
+    color: var(--azul-pizarra);
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.ubicaciones-header p {
+    color: var(--azul-oscuro);
+    font-size: 0.96rem;
+    line-height: 1.5;
+}
+
+.ubicaciones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.sedes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sede-card {
+    background-color: #ffffff;
+    border: 2px solid rgba(31, 78, 104, 0.15);
+    border-radius: 18px;
+    padding: 22px 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(20, 54, 74, 0.06);
+}
+
+.sede-card:hover {
+    border-color: var(--azul-pizarra);
+    transform: translateY(-2px);
+}
+
+.sede-card.activa {
+    border-color: var(--rojo-retro);
+    box-shadow: 0 10px 24px rgba(201, 59, 43, 0.14);
+}
+
+.sede-badge {
+    display: inline-block;
+    background-color: var(--amarillo-mostaza);
+    color: var(--azul-oscuro);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+}
+
+.sede-card.activa .sede-badge {
+    background-color: var(--rojo-retro);
+    color: #ffffff;
+}
+
+.sede-card h3 {
+    color: var(--azul-pizarra);
+    font-size: 1.22rem;
+    margin-bottom: 6px;
+}
+
+.sede-card h3 i {
+    color: var(--rojo-retro);
+    margin-right: 6px;
+}
+
+.sede-dir {
+    color: var(--azul-oscuro);
+    font-weight: 600;
+    font-size: 0.94rem;
+    margin-bottom: 5px;
+}
+
+.sede-hora {
+    color: #546e7a;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+}
+
+.sede-hora i {
+    color: var(--amarillo-mostaza);
+    margin-right: 5px;
+}
+
+.sede-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(31, 78, 104, 0.18);
+}
+
+.btn-ver-mapa-tab {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--azul-pizarra);
+}
+
+.sede-card.activa .btn-ver-mapa-tab {
+    color: var(--rojo-retro);
+}
+
+.btn-como-llegar {
+    background-color: var(--azul-oscuro);
+    color: var(--amarillo-mostaza);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-como-llegar:hover {
+    background-color: var(--rojo-retro);
+    color: #ffffff;
+}
+
+.mapa-contenedor {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(31, 78, 104, 0.18);
+    box-shadow: 0 12px 28px rgba(20, 54, 74, 0.12);
+    min-height: 360px;
+    background-color: #f8f9fa;
+}
+
+.mapa-contenedor iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 850px) {
+    .ubicaciones-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa-contenedor,
+    .mapa-contenedor iframe {
+        min-height: 290px;
+    }
+}

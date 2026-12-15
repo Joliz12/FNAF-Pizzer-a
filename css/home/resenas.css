@@ -1,118 +1,368 @@
-/* ================= SECCIÓN RESEÑAS ================= */
+/* ================= MURO DE CLIENTES / RESEÑAS POLAROID ================= */
 .seccion-resenas {
-  background-color: #ffffff;
-  padding: 75px 8%;
+    padding: 75px 20px;
+    background-color: white;
+    border-top: 3px dashed rgba(20, 54, 74, 0.16);
 }
 
 .resenas-contenedor {
-  max-width: 1150px;
-  margin: 0 auto;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .resenas-header {
-  text-align: center;
-  margin-bottom: 50px;
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 48px;
 }
 
-.etiqueta-resenas {
-  display: inline-block;
-  background-color: var(--rojo-retro);
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  padding: 5px 14px;
-  border-radius: 50px;
-  margin-bottom: 12px;
+.badge-resenas {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: var(--azul-oscuro);
+    color: var(--amarillo-mostaza);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 15px;
+    border-radius: 50px;
+    margin-bottom: 10px;
 }
 
 .resenas-header h2 {
-  color: var(--azul-pizarra);
-  font-size: 2rem;
-  letter-spacing: 0.5px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.2rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 8px;
 }
 
-.resenas-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
+.resenas-header p {
+    color: var(--azul-pizarra);
+    font-size: 0.98rem;
+    margin-bottom: 20px;
 }
 
-.resena-card {
-  background-color: #ffffff; /* Tarjeta blanca sobre fondo blanco */
-  padding: 30px 26px;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  /* Sombra un poco más marcada para que resalte bien sobre el fondo blanco */
-  box-shadow: 0 10px 30px rgba(20, 54, 74, 0.12);
-  border: 1px solid rgba(20, 54, 74, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.resena-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 35px rgba(20, 54, 74, 0.22);
+.resenas-header .btn-pedir {
+    border: 0 !important;
+    padding: 12px 28px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.resena-estrellas {
-  color: var(--amarillo-mostaza);
-  font-size: 1.25rem;
-  letter-spacing: 2px;
-  margin-bottom: 14px;
+/* Cuadrícula de Polaroids */
+.muro-polaroid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 28px;
+    align-items: start;
 }
 
-.resena-texto {
-  color: var(--azul-oscuro);
-  font-size: 0.96rem;
-  line-height: 1.6;
-  font-style: italic;
-  margin-bottom: 22px;
-  flex-grow: 1;
+.polaroid-card {
+    background-color: #ffffff;
+    padding: 14px 14px 20px;
+    border-radius: 6px;
+    border: 2px solid rgba(20, 54, 74, 0.14);
+    box-shadow: 0 12px 26px rgba(20, 54, 74, 0.14);
+    position: relative;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
-.resena-autor {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(20, 54, 74, 0.12);
+/* Inclinación alternada estilo tablero de fotos */
+.polaroid-card:nth-child(odd) {
+    transform: rotate(-1.4deg);
 }
 
-.autor-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background-color: var(--rojo-retro);
-  color: #ffffff;
-  font-weight: bold;
-  font-size: 0.9rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.polaroid-card:nth-child(even) {
+    transform: rotate(1.3deg);
 }
 
-.resena-autor h4 {
-  color: var(--azul-pizarra);
-  font-size: 0.98rem;
-  margin: 0;
+.polaroid-card:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 34px rgba(20, 54, 74, 0.22);
+    z-index: 5;
 }
 
-.resena-autor span {
-  color: var(--azul-oscuro);
-  opacity: 0.75;
-  font-size: 0.8rem;
+/* Cinta adhesiva superior */
+.polaroid-card::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 78px;
+    height: 22px;
+    background-color: rgba(242, 183, 5, 0.55);
+    border-left: 1px dashed rgba(20, 54, 74, 0.2);
+    border-right: 1px dashed rgba(20, 54, 74, 0.2);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
-/* ================= RESPONSIVE MÓVIL ================= */
-@media (max-width: 650px) {
-  .seccion-resenas {
-    padding: 55px 20px;
-  }
+.polaroid-foto-box {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background-color: var(--azul-oscuro);
+}
 
-  .resenas-header h2 {
+.polaroid-foto-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.04) saturate(1.08);
+}
+
+.polaroid-plato-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background-color: rgba(20, 54, 74, 0.88);
+    color: var(--amarillo-mostaza);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+}
+
+.polaroid-propia-tag {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: var(--rojo-retro);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 50px;
+}
+
+.polaroid-estrellas {
+    color: var(--amarillo-mostaza);
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+}
+
+.polaroid-comentario {
+    font-size: 0.88rem;
+    color: var(--azul-pizarra);
+    line-height: 1.45;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.polaroid-autor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px dashed rgba(20, 54, 74, 0.18);
+    padding-top: 8px;
+}
+
+.polaroid-autor strong {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    color: var(--azul-oscuro);
+}
+
+.polaroid-autor span {
+    font-size: 0.74rem;
+    color: #78909c;
+}
+
+/* ================= MODAL FORMULARIO RESEÑA ================= */
+.modal-resena-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 34, 46, 0.8);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 2100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+
+.modal-resena-overlay.activo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-resena-card {
+    background-color: var(--crema-vintage);
+    border: 3px solid var(--azul-oscuro);
+    border-radius: 24px;
+    max-width: 450px;
+    width: 100%;
+    padding: 28px 24px;
+    position: relative;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.3s ease;
+}
+
+.modal-resena-overlay.activo .modal-resena-card {
+    transform: translateY(0) scale(1);
+}
+
+.cerrar-modal-resena {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #ffffff;
+    border: 2px solid var(--azul-oscuro);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: var(--azul-oscuro);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.modal-resena-card h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--azul-oscuro);
+    font-size: 1.55rem;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.sub-modal-resena {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--azul-pizarra);
+    margin-bottom: 18px;
+}
+
+.grupo-estrellas {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.grupo-estrellas label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--azul-oscuro);
+    margin-bottom: 6px;
+}
+
+.estrellas-selector {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.estrella-btn {
+    background: none;
+    border: none;
     font-size: 1.65rem;
-  }
+    color: #cfd8dc;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.estrella-btn.active {
+    color: var(--amarillo-mostaza);
+    transform: scale(1.08);
+}
+
+.campo-resena {
+    margin-bottom: 14px;
+}
+
+.campo-resena label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--azul-oscuro);
+    margin-bottom: 5px;
+}
+
+.campo-resena input,
+.campo-resena select,
+.campo-resena textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid rgba(20, 54, 74, 0.2);
+    background-color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    color: var(--azul-oscuro);
+}
+
+.campo-resena input:focus,
+.campo-resena select:focus,
+.campo-resena textarea:focus {
+    outline: none;
+    border-color: var(--amarillo-mostaza);
+}
+
+.btn-enviar-resena {
+    width: 100%;
+    border: 0 !important;
+    padding: 13px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+/* ================= BOTÓN VER MÁS / MINIMIZAR RESEÑAS ================= */
+.resenas-toggle-box {
+    text-align: center;
+    margin-top: 38px;
+}
+
+.btn-toggle-resenas {
+    background-color: #ffffff;
+    color: var(--azul-oscuro);
+    border: 2.5px solid var(--azul-oscuro);
+    box-shadow: 4px 4px 0px var(--amarillo-mostaza);
+    padding: 11px 26px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-toggle-resenas:hover {
+    background-color: var(--azul-oscuro);
+    color: var(--amarillo-mostaza);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .polaroid-card:nth-child(odd),
+    .polaroid-card:nth-child(even) {
+        transform: rotate(0deg);
+    }
 }
