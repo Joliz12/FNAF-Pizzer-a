@@ -1,23 +1,63 @@
 /* ================= PÁGINA DE MENÚ COMPLETO ================= */
+
+body {
+  background-color: var(--crema-vintage) !important;
+}
+
 .menu-hero {
-  background-color: var(--azul-pizarra);
+  position: relative;
+  background:
+    linear-gradient(125deg, rgba(14, 21, 28, 0.94) 0%, rgba(28, 16, 16, 0.88) 55%, rgba(168, 42, 31, 0.85) 100%),
+    url('https://res.cloudinary.com/d1yp5lbi/image/upload/v1797306286/canva-porci%C3%B3n-de-pizza-caliente-con-queso-fundido-sobre-una-plancha.-MAG3t6dWr7E.jpg') center/cover no-repeat;
   color: var(--crema-vintage);
   text-align: center;
-  padding: 65px 20px 55px;
+  padding: 75px 20px 105px;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  overflow: hidden;
+}
+
+/* Aro decorativo sutil de fondo */
+.menu-hero::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 2px dashed rgba(235, 169, 55, 0.16);
+  pointer-events: none;
+}
+
+.menu-hero .subtitulo-retro {
+  display: inline-block;
+  background-color: var(--rojo-retro);
+  color: #ffffff;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(217, 62, 48, 0.45);
 }
 
 .menu-hero h1 {
-  font-size: 2.5rem;
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 800;
   margin-bottom: 12px;
-  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  letter-spacing: -0.5px;
 }
 
 .menu-hero p {
-  max-width: 600px;
+  max-width: 580px;
   margin: 0 auto 30px;
-  font-size: 1.02rem;
-  color: rgba(245, 235, 214, 0.9);
-  line-height: 1.5;
+  font-size: 1rem;
+  color: rgba(245, 235, 214, 0.88);
+  line-height: 1.55;
 }
 
 /* Botones de filtro */
@@ -25,42 +65,55 @@
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  max-width: 780px;
+  margin: 0 auto;
 }
 
 .btn-filtro {
-  background-color: transparent;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
   color: var(--crema-vintage);
-  border: 2px solid var(--amarillo-mostaza);
-  padding: 9px 22px;
+  border: 1.5px solid rgba(235, 169, 55, 0.55);
+  padding: 10px 22px;
   border-radius: 50px;
-  font-weight: bold;
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: 0.88rem;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
-.btn-filtro:hover,
+.btn-filtro:hover {
+  border-color: var(--amarillo-mostaza);
+  background: rgba(235, 169, 55, 0.18);
+  transform: translateY(-2px);
+}
+
 .btn-filtro.active {
-  background-color: var(--amarillo-mostaza);
-  color: var(--azul-oscuro);
+  background: var(--amarillo-mostaza);
+  border-color: var(--amarillo-mostaza);
+  color: #141a21;
+  box-shadow: 0 6px 18px rgba(235, 169, 55, 0.4);
 }
 
 /* Grid de productos del menú */
 .menu-catalogo {
   background-color: var(--crema-vintage);
-  padding: 65px 8%;
+  padding: 50px 8% 70px;
 }
 
 .menu-grid {
   max-width: 1180px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
   gap: 35px;
 }
 
 .menu-item {
+  width: 100%;
+  max-width: 370px;
+  margin: 0 auto;
   background-color: #ffffff;
   border-radius: 14px;
   overflow: hidden;
@@ -124,12 +177,105 @@
   flex-grow: 1;
 }
 
+/* ================= BUSCADOR FLOTANTE EN MENÚ ================= */
+.buscador-menu-wrapper {
+  max-width: 640px;
+  margin: -48px auto 10px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  background: transparent;
+}
+
+.buscador-caja {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 3px solid #141a21;
+  border-radius: 50px;
+  padding: 12px 20px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+  transition: all 0.25s ease;
+}
+
+.buscador-caja:focus-within {
+  border-color: var(--rojo-retro);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(217, 62, 48, 0.25);
+}
+
+.buscador-icono {
+  font-size: 1.15rem;
+  margin-right: 10px;
+}
+
+#input-buscador-menu {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.96rem;
+  color: var(--azul-oscuro);
+  background: transparent;
+  font-family: inherit;
+}
+
+.btn-limpiar-busqueda {
+  background-color: var(--crema-vintage);
+  color: var(--azul-oscuro);
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.btn-limpiar-busqueda:hover {
+  background-color: var(--rojo-retro);
+  color: #ffffff;
+}
+
+.contador-resultados-menu {
+  font-size: 0.82rem;
+  color: var(--azul-pizarra);
+  font-weight: 700;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
 @media (max-width: 650px) {
-  .menu-hero h1 {
-    font-size: 1.95rem;
+  .menu-hero {
+    padding: 55px 18px 85px;
+    clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
   }
 
   .menu-catalogo {
-    padding: 45px 20px;
+    padding: 35px 20px 55px;
+  }
+
+  .filtros-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-width: 420px;
+  }
+
+  .btn-filtro:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .btn-filtro {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+  }
+
+  .buscador-menu-wrapper {
+    margin-top: -38px;
   }
 }

@@ -209,3 +209,51 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.classList.remove('abierto');
   });
 });
+
+
+// ================= BUSCADOR EN TIEMPO REAL DEL MENÚ =================
+const inputBuscador = document.getElementById('input-buscador-menu');
+const btnLimpiarBusqueda = document.getElementById('btn-limpiar-busqueda');
+const contadorResultados = document.getElementById('contador-resultados-menu');
+const mensajeSinResultados = document.getElementById('mensaje-sin-resultados');
+
+if (inputBuscador) {
+  const normalizarTexto = (txt) =>
+    txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  const filtrarMenuPorTexto = () => {
+    const termino = normalizarTexto(inputBuscador.value.trim());
+    const tarjetas = document.querySelectorAll('.menu-item');
+    let visibles = 0;
+
+    if (btnLimpiarBusqueda) {
+      btnLimpiarBusqueda.style.display = termino.length > 0 ? 'flex' : 'none';
+    }
+
+    tarjetas.forEach(tarjeta => {
+      const contenido = normalizarTexto(tarjeta.textContent);
+      const coincide = contenido.includes(termino);
+      tarjeta.style.display = coincide ? '' : 'none';
+      if (coincide) visibles++;
+    });
+
+    if (contadorResultados) {
+      contadorResultados.textContent =
+        termino.length > 0 ? `Mostrando ${visibles} plato(s) para "${inputBuscador.value.trim()}"` : '';
+    }
+
+    if (mensajeSinResultados) {
+      mensajeSinResultados.style.display = visibles === 0 ? 'block' : 'none';
+    }
+  };
+
+  inputBuscador.addEventListener('input', filtrarMenuPorTexto);
+
+  if (btnLimpiarBusqueda) {
+    btnLimpiarBusqueda.addEventListener('click', () => {
+      inputBuscador.value = '';
+      filtrarMenuPorTexto();
+      inputBuscador.focus();
+    });
+  }
+}

@@ -1,3 +1,4 @@
+/* ================= PIZZAS DESTACADAS (EFECTO CORTE DIAGONAL) ================= */
 .destacadas-wrapper {
     background-color: #ffffff;
     padding: 70px 8%;
@@ -17,26 +18,120 @@
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 40px;
     background-color: #ffffff;
+    align-items: start;
 }
 
 .card {
-    background: transparent; 
+    background: transparent;
     border: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    cursor: pointer;
+    user-select: none;
     transition: transform 0.3s ease;
 }
 
-.card img {
+/* Contenedor de las dos mitades diagonales de la pizza */
+.pizza-split-wrapper {
+    position: relative;
     width: 210px;
     height: 210px;
-    border-radius: 50%; 
+    margin: 0 auto 20px;
+}
+
+.pizza-split-wrapper img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 12px 25px rgba(20, 54, 74, 0.25);
-    border: 4px solid var(--amarillo-mostaza); 
-    margin-bottom: 20px;
+    border: 4px solid var(--amarillo-mostaza);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, filter 0.3s ease;
+}
+
+/* Mitad superior izquierda */
+.pizza-split-wrapper .mitad-superior {
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    z-index: 2;
+}
+
+/* Mitad inferior derecha */
+.pizza-split-wrapper .mitad-inferior {
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    z-index: 1;
+}
+
+/* Destello de cuchilla diagonal que cruza al hacer clic */
+.pizza-split-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 245px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffffff, var(--amarillo-mostaza), #ffffff, transparent);
+    border-radius: 50px;
+    box-shadow: 0 0 12px #ffffff, 0 0 20px var(--amarillo-mostaza);
+    transform: translate(-50%, -50%) rotate(-45deg) scaleX(0);
+    opacity: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.pizza-split-card.abierta .pizza-split-wrapper::after {
+    animation: destelloCorte 0.45s ease-out forwards;
+}
+
+@keyframes destelloCorte {
+    0% {
+        transform: translate(-50%, -50%) rotate(-45deg) scaleX(0);
+        opacity: 1;
+    }
+    45% {
+        transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.08);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(-45deg) scaleX(1.15);
+        opacity: 0;
+    }
+}
+
+/* Etiqueta sutil antes de tocar */
+.badge-tocar {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    background-color: var(--azul-oscuro);
+    color: var(--amarillo-mostaza);
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 4px 13px;
+    border-radius: 50px;
+    border: 1.5px solid var(--amarillo-mostaza);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* ESTADO ABIERTO: separación recta y paralela (sin efecto Pac-Man) */
+.pizza-split-card.abierta .mitad-superior {
+    transform: translate(-9px, -9px);
+}
+
+.pizza-split-card.abierta .mitad-inferior {
+    transform: translate(9px, 9px);
+}
+
+.pizza-split-card.abierta .badge-tocar {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
+    pointer-events: none;
 }
 
 .card-body {
@@ -50,6 +145,31 @@
     color: var(--azul-pizarra);
     font-size: 1.4rem;
     margin-bottom: 8px;
+    transition: color 0.25s ease;
+}
+
+.pizza-split-card.abierta .card-body h2 {
+    color: var(--rojo-retro);
+}
+
+/* Descripción + botón ocultos hasta que se parta la pizza */
+.card-body-oculto {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease;
+}
+
+.pizza-split-card.abierta .card-body-oculto {
+    max-height: 260px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 4px;
+    padding-bottom: 8px;
 }
 
 .card-body p {
@@ -57,7 +177,6 @@
     font-size: 0.92rem;
     line-height: 1.5;
     margin-bottom: 18px;
-    flex-grow: 1;
 }
 
 .btn-pedir {
@@ -84,8 +203,8 @@
 
 .btn-ver-menu {
     display: inline-block;
-    background-color: var(--azul-pizarra); 
-    color: var(--amarillo-mostaza); 
+    background-color: var(--azul-pizarra);
+    color: var(--amarillo-mostaza);
     text-decoration: none;
     font-weight: bold;
     font-size: 1rem;

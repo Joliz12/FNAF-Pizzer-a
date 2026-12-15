@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
       btnHamburguesa.textContent = navMenu.classList.contains('abierto') ? '✕' : '☰';
     });
 
-    // Cerrar menú automáticamente al hacer clic en cualquier enlace
     navMenu.querySelectorAll('a').forEach(enlace => {
       enlace.addEventListener('click', () => {
         navMenu.classList.remove('abierto');
@@ -28,13 +27,12 @@ document.addEventListener('DOMContentLoaded', () => {
     toast.innerHTML = `<strong>${titulo}</strong><span>${mensaje}</span>`;
     contenedor.appendChild(toast);
 
-    // Se elimina del DOM después de terminar la animación (3.5 segundos)
     setTimeout(() => {
       toast.remove();
     }, 3500);
   };
 
-  // ================= 3. CARRITO DE COMPRAS Y DOMICILIO =================
+  // ================= 3. REFERENCIAS DEL CARRITO E HISTORIAL =================
   const btnAbrir = document.getElementById('btn-abrir-carrito');
   const btnCerrar = document.getElementById('btn-cerrar-carrito');
   const overlay = document.getElementById('carrito-overlay');
@@ -46,12 +44,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const totalSpan = document.getElementById('carrito-total');
   const btnFinalizar = document.getElementById('btn-finalizar-compra');
 
+  // Referencias de pestañas y pedidos recientes
+  const tabs = document.querySelectorAll('.carrito-tab');
+  const vistaActual = document.getElementById('vista-carrito-actual');
+  const vistaRecientes = document.getElementById('vista-carrito-recientes');
+  const historialLista = document.getElementById('historial-lista');
+  const historialContador = document.getElementById('historial-contador');
+
   if (!overlay) return;
 
-  // Cargar pedido guardado en el navegador
   let carrito = JSON.parse(localStorage.getItem('fnaf_carrito')) || [];
+  let historialPedidos = JSON.parse(localStorage.getItem('fnaf_historial_pedidos')) || [];
 
-  // Configuración de tarifas en pesos colombianos
   const COSTO_DOMICILIO = 5000;
   const MINIMO_ENVIO_GRATIS = 60000;
 
@@ -61,13 +65,101 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('fnaf_carrito', JSON.stringify(carrito));
   };
 
-  // Renderizar productos y calcular subtotal, domicilio y total
+  const guardarHistorial = () => {
+    localStorage.setItem('fnaf_historial_pedidos', JSON.stringify(historialPedidos));
+  };
+
+  // Cambiar entre pestaña "Tu Pedido" y "Recientes"
+  const cambiarVista = (vista) => {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.vista === vista));
+    if (vistaActual && vistaRecientes) {
+      vistaActual.style.display = vista === 'actual' ? 'flex' : 'none';
+      vistaRecientes.style.display = vista === 'recientes' ? 'flex' : 'none';
+    }
+    if (vista === 'recientes') {
+      renderizarHistorial();
+    }
+  };
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => cambiarVista(tab.dataset.vista));
+  });
+
+  // Renderizar apartado de Pedidos Recientes
+  const renderizarHistorial = () => {
+    if (historialContador) historialContador.textContent = historialPedidos.length;
+    if (!historialLista) return;
+
+    if (historialPedidos.length === 0) {
+      historialLista.innerHTML = '<p class="carrito-vacio">Todavía no tienes pedidos recientes.</p>';
+      return;
+    }
+
+    historialLista.innerHTML = historialPedidos.map((pedido, idx) => {
+      const resumenItems = pedido.items
+        .map(item => `<div>• ${item.cantidad}x ${item.nombre}${item.talla ? ` (${item.talla})` : ''}</div>`)
+        .join('');
+
+      return `
+        <div class="historial-card">
+          <div class="historial-card-top">
+            <span class="historial-orden">Orden #${pedido.numeroOrden}</span>
+            <span class="historial-fecha">${pedido.fecha}</span>
+          </div>
+          <div class="historial-items">${resumenItems}</div>
+          <div class="historial-card-bottom">
+            <span class="historial-total">${pedido.total}</span>
+            <button type="button" class="btn-reordenar" data-historial-index="${idx}">
+              ↻ Volver a pedir
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  // Volver a cargar un pedido reciente al carrito
+  if (historialLista) {
+    historialLista.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-reordenar');
+      if (!btn) return;
+
+      const idx = parseInt(btn.dataset.historialIndex, 10);
+      const pedidoSeleccionado = historialPedidos[idx];
+      if (!pedidoSeleccionado) return;
+
+      pedidoSeleccionado.items.forEach(item => {
+        const existente = carrito.find(c => c.id === item.id);
+        if (existente) {
+          existente.cantidad += item.cantidad;
+        } else {
+          carrito.push({ ...item });
+        }
+      });
+
+      guardarCarrito();
+      renderizarCarrito();
+      cambiarVista('actual');
+      window.mostrarToast('¡Pedido cargado!', `Se agregaron los productos de la Orden #${pedidoSeleccionado.numeroOrden}.`);
+    });
+  }
+
+  // Renderizar carrito actual
   const renderizarCarrito = () => {
     const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
     if (contadorBadge) contadorBadge.textContent = totalUnidades;
+    if (historialContador) historialContador.textContent = historialPedidos.length;
 
     if (carrito.length === 0) {
-      listaContenedor.innerHTML = '<p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>';
+      listaContenedor.innerHTML = `
+        <div class="carrito-vacio-box">
+          <p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>
+          <a href="menu.html" class="btn-pedir btn-pide-ahora-vacio"
+             onclick="if(window.location.pathname.includes('menu.html')){ document.getElementById('carrito-overlay').classList.remove('abierto'); return false; }">
+            ¡Pide ahora!
+          </a>
+        </div>
+      `;
       footerCarrito.style.display = 'none';
       return;
     }
@@ -98,7 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
       listaContenedor.appendChild(div);
     });
 
-    // Cálculo automático de envío gratis
     const domicilio = subtotal >= MINIMO_ENVIO_GRATIS ? 0 : COSTO_DOMICILIO;
     const totalFinal = subtotal + domicilio;
 
@@ -117,7 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (totalSpan) totalSpan.textContent = formatearPesos(totalFinal);
   };
 
-  // Función global llamada desde menu.js e index.js
   window.agregarAlCarrito = (nuevoProducto) => {
     const existente = carrito.find(item => item.id === nuevoProducto.id);
 
@@ -131,15 +221,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderizarCarrito();
     window.mostrarToast('¡Agregado al pedido!', `${nuevoProducto.cantidad}x ${nuevoProducto.nombre}`);
 
-    // Dispara la animación de rebote en el botón flotante
     if (btnAbrir) {
       btnAbrir.classList.remove('animar-rebote');
-      void btnAbrir.offsetWidth; // Reinicia la animación si agregan rápido
+      void btnAbrir.offsetWidth;
       btnAbrir.classList.add('animar-rebote');
     }
   };
 
-  // Sumar o restar unidades dentro del carrito
   listaContenedor.addEventListener('click', (e) => {
     const boton = e.target.closest('button');
     if (!boton) return;
@@ -160,10 +248,11 @@ document.addEventListener('DOMContentLoaded', () => {
     renderizarCarrito();
   });
 
-  // Abrir y cerrar panel lateral
   if (btnAbrir) {
     btnAbrir.addEventListener('click', () => {
       renderizarCarrito();
+      renderizarHistorial();
+      cambiarVista('actual');
       overlay.classList.add('abierto');
     });
   }
@@ -174,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === overlay) overlay.classList.remove('abierto');
   });
 
-  // Finalizar pedido con comprobante visual y número de orden
+  // Finalizar pedido, guardar en historial y abrir WhatsApp
   if (btnFinalizar) {
     btnFinalizar.addEventListener('click', () => {
       const inputNombre = document.getElementById('cliente-nombre');
@@ -194,13 +283,29 @@ document.addEventListener('DOMContentLoaded', () => {
       const totalPagado = totalSpan ? totalSpan.textContent : '$0';
       const domicilioTexto = domicilioSpan ? domicilioSpan.textContent : '$5.000';
 
-      // 1. Armar el detalle de los productos antes de vaciar el carrito
       const detalleProductos = carrito.map(item => {
         const tallaInfo = item.talla ? ` (${item.talla})` : '';
         return `• ${item.cantidad}x ${item.nombre}${tallaInfo} - ${formatearPesos(item.precio * item.cantidad)}`;
       }).join('\n');
 
-      // 2. Construir el mensaje y enlace oficial de WhatsApp
+      // Guardar copia del pedido en Pedidos Recientes (máximo 10)
+      const fechaHoy = new Date().toLocaleDateString('es-CO', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      historialPedidos.unshift({
+        numeroOrden,
+        fecha: fechaHoy,
+        total: totalPagado,
+        items: carrito.map(item => ({ ...item }))
+      });
+      if (historialPedidos.length > 10) historialPedidos.pop();
+      guardarHistorial();
+      renderizarHistorial();
+
       const telefonoPizzeria = '573043221861';
       const mensajeWhatsApp =
         `🍕 *NUEVO PEDIDO - FNAF PIZZERÍA* 🍕\n` +
@@ -214,7 +319,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const urlWhatsApp = `https://wa.me/${telefonoPizzeria}?text=${encodeURIComponent(mensajeWhatsApp)}`;
 
-      // 3. Vaciar carrito y limpiar campos
       carrito = [];
       guardarCarrito();
       if (contadorBadge) contadorBadge.textContent = '0';
@@ -222,7 +326,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (inputNombre) inputNombre.value = '';
       if (inputDireccion) inputDireccion.value = '';
 
-      // 4. Mostrar comprobante visual con el botón de WhatsApp abajo
       listaContenedor.innerHTML = `
         <div class="orden-confirmada-card">
           <div class="orden-check">✓</div>
@@ -235,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <p><strong>Total:</strong> ${totalPagado}</p>
           </div>
           <button type="button" id="btn-enviar-whatsapp" class="btn-whatsapp-orden">
-            📲 Pedir por WhatsApp
+            <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem; margin-right: 6px; vertical-align: middle;"></i> Pedir por WhatsApp
           </button>
           <button type="button" id="btn-nuevo-pedido" class="btn-pedir" style="width:100%; border:none; cursor:pointer;">
             Hacer otro pedido
@@ -243,7 +346,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      // Abrir WhatsApp en pestaña nueva con el pedido ya escrito
       document.getElementById('btn-enviar-whatsapp').addEventListener('click', () => {
         window.open(urlWhatsApp, '_blank');
       });
@@ -253,10 +355,10 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay.classList.remove('abierto');
       });
 
-      window.mostrarToast(`¡Orden #${numeroOrden} generada!`, 'Toca "Pedir por WhatsApp" para enviarla.');
+      window.mostrarToast(`¡Orden #${numeroOrden} generada!`, 'Guardada en tus pedidos recientes.');
     });
   }
 
-  // Inicializar vista al cargar
   renderizarCarrito();
+  renderizarHistorial();
 });

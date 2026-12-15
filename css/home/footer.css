@@ -15,13 +15,14 @@
 }
 
 .footer-col h3 {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 1.65rem;
-    font-weight: 700;
-    color: var(--amarillo-mostaza);
-    letter-spacing: 1px;
-    line-height: 1.1;
-    text-shadow: 2px 2px 0px var(--borde-oscuro);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--amarillo-mostaza);
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0px var(--borde-oscuro);
+  margin-bottom: 12px;
 }
 
 .footer-col h3 span {
@@ -64,6 +65,71 @@
   padding-left: 5px;
 }
 
+/* Iconos en columna de contacto */
+.footer-contacto p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-contacto p i {
+  color: var(--amarillo-mostaza);
+  width: 16px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Botones circulares de redes sociales */
+.footer-redes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.red-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(245, 235, 214, 0.08);
+  border: 1.5px solid rgba(235, 169, 55, 0.45);
+  color: var(--crema-vintage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.red-btn:hover {
+  background-color: var(--amarillo-mostaza);
+  border-color: var(--amarillo-mostaza);
+  color: var(--azul-oscuro);
+  transform: translateY(-3px);
+}
+
+/* Píldora directa de WhatsApp en Contacto */
+.btn-footer-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 18px;
+  border-radius: 50px;
+  background-color: #25D366;
+  color: #0b2416;
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-footer-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+}
+
 /* Barra de cierre con tu nombre */
 .footer-bottom {
   max-width: 1150px;
@@ -83,13 +149,97 @@
 }
 
 @media (max-width: 650px) {
+  .footer-pizzeria {
+    padding: 38px 6% 85px;
+  }
+
   .footer-contenedor {
     text-align: center;
-    gap: 30px;
+    gap: 22px;
+    padding-bottom: 24px;
+  }
+
+  .footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  .footer-col p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+
+  /* Navegación compacta en línea sin aspecto de botón */
+  .footer-col ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 0;
+  }
+
+  .footer-col ul li {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-col ul li:not(:last-child)::after {
+    content: "•";
+    color: var(--amarillo-mostaza);
+    opacity: 0.65;
+    margin: 0 10px;
+    font-size: 0.85rem;
+  }
+
+  .footer-col ul li a {
+    background: none;
+    border: none;
+    padding: 2px 0;
+    border-radius: 0;
+    font-size: 0.88rem;
+  }
+
+  .footer-col ul li a:hover {
+    background: none;
+    color: var(--amarillo-mostaza);
+    padding-left: 0;
+  }
+
+  /* Redes y contacto más compactos */
+  .footer-redes {
+    margin-top: 12px;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .red-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.98rem;
+  }
+
+  .footer-contacto p {
+    justify-content: center;
+  }
+
+  .btn-footer-wa {
+    padding: 8px 16px;
+    font-size: 0.84rem;
+    margin-top: 8px;
   }
 
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+    font-size: 0.8rem;
+    margin-top: 16px;
+    gap: 4px;
   }
 }

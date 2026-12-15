@@ -5,11 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FNAF Pizzería | Recetas Tradicionales</title>
+    <meta name="description" content="Pizzas artesanales con masa madre fermentada por 48 horas, ingredientes frescos y el toque tradicional de la casa en Barranquilla. ¡Pide directo por WhatsApp!">
+    <meta name="theme-color" content="#14364a">
+
+    <!-- Favicon (Asegúrate de que img/favicon.png exista en tu carpeta img/) -->
+    <link rel="icon" type="image/png" href="./img/favicon.png?v=3">
+    <link rel="apple-touch-icon" href="./img/favicon.png?v=3">
+
+    <!-- Open Graph (Vista previa en WhatsApp, Facebook e Instagram) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FNAF Pizzería">
+    <meta property="og:title" content="FNAF Pizzería — Recetas Tradicionales">
+    <meta property="og:description" content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. Arma tu pedido online y recíbelo rápido.">
+    <meta property="og:image" content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://joliz12.github.io/FNAF-Pizzeria/">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FNAF Pizzería — Recetas Tradicionales">
+    <meta name="twitter:description" content="Masa madre fermentada 48h, pizzas artesanales, pastas y combos. ¡Pide directo por WhatsApp!">
+    <meta name="twitter:image" content="https://res.cloudinary.com/d1yp5lbi/image/upload/f_jpg,w_1200,h_630,c_fill/v1796429463/photo-1628840042765-356cda07504e.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -94,46 +116,76 @@
             <h2 class="titulo-destacadas">Pizzas Destacadas</h2>
 
             <div class="tarjetas">
-                <article class="card">
-                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314709/Pizza-Diavola.webp"
-                        alt="Prosciutto e Rucola">
+                <article class="card pizza-split-card">
+                    <div class="pizza-split-wrapper" title="Toca para partir la pizza">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314709/Pizza-Diavola.webp"
+                            alt="Prosciutto e Rucola" class="mitad-superior">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796314709/Pizza-Diavola.webp"
+                            alt="" class="mitad-inferior" aria-hidden="true">
+                        <span class="badge-tocar">Tocar</span>
+                    </div>
                     <div class="card-body">
                         <h2>Prosciutto e Rucola</h2>
-                        <p>Una combinación equilibrada sobre base de tomate y mozzarella fundida.</p>
-                        <a href="menu.html?pizza=Prosciutto%20e%20Rucola" class="btn-pedir">¡Pídelo Ya!</a>
+                        <div class="card-body-oculto">
+                            <p>Una combinación equilibrada sobre base de tomate y mozzarella fundida.</p>
+                            <a href="menu.html?pizza=Prosciutto%20e%20Rucola" class="btn-pedir">¡Pídelo Ya!</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="card">
-                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429463/photo-1628840042765-356cda07504e.avif"
-                        alt="Diavola Artesanal">
+                <article class="card pizza-split-card">
+                    <div class="pizza-split-wrapper" title="Toca para partir la pizza">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429463/photo-1628840042765-356cda07504e.avif"
+                            alt="Diavola Artesanal" class="mitad-superior">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429463/photo-1628840042765-356cda07504e.avif"
+                            alt="" class="mitad-inferior" aria-hidden="true">
+                        <span class="badge-tocar">Tocar</span>
+                    </div>
                     <div class="card-body">
                         <h2>Diavola Artesanal</h2>
-                        <p>Para los amantes de los sabores intensos; lleva salsa de tomate rústica, mozzarella, rodajas
-                            de salami picante tipo calabrese.</p>
-                        <a href="menu.html?pizza=Diavola%20Artesanal" class="btn-pedir">¡Pídelo Ya!</a>
+                        <div class="card-body-oculto">
+                            <p>Para los amantes de los sabores intensos; lleva salsa de tomate rústica, mozzarella,
+                                rodajas
+                                de salami picante tipo calabrese.</p>
+                            <a href="menu.html?pizza=Diavola%20Artesanal" class="btn-pedir">¡Pídelo Ya!</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="card">
-                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429481/photo-1571407970349-bc81e7e96d47.avif"
-                        alt="Funghi e Tartufo">
+                <article class="card pizza-split-card">
+                    <div class="pizza-split-wrapper" title="Toca para partir la pizza">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429481/photo-1571407970349-bc81e7e96d47.avif"
+                            alt="Funghi e Tartufo" class="mitad-superior">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429481/photo-1571407970349-bc81e7e96d47.avif"
+                            alt="" class="mitad-inferior" aria-hidden="true">
+                        <span class="badge-tocar">Tocar</span>
+                    </div>
                     <div class="card-body">
                         <h2>Funghi e Tartufo</h2>
-                        <p>Base blanca de mozzarella cremosa cubierta con champiñones frescos salteados al ajo, tomillo
-                            aromático y unas gotas de aceite de trufa negra.</p>
-                        <a href="menu.html?pizza=Funghi%20e%20Tartufo" class="btn-pedir">¡Pídelo Ya!</a>
+                        <div class="card-body-oculto">
+                            <p>Base blanca de mozzarella cremosa cubierta con champiñones frescos salteados al ajo,
+                                tomillo
+                                aromático y unas gotas de aceite de trufa negra.</p>
+                            <a href="menu.html?pizza=Funghi%20e%20Tartufo" class="btn-pedir">¡Pídelo Ya!</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="card">
-                    <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429575/photo-1593560708920-61dd98c46a4e.avif"
-                        alt="Capricciosa Tradicional">
+                <article class="card pizza-split-card">
+                    <div class="pizza-split-wrapper" title="Toca para partir la pizza">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429575/photo-1593560708920-61dd98c46a4e.avif"
+                            alt="Capricciosa Tradicional" class="mitad-superior">
+                        <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1796429575/photo-1593560708920-61dd98c46a4e.avif"
+                            alt="" class="mitad-inferior" aria-hidden="true">
+                        <span class="badge-tocar">Tocar</span>
+                    </div>
                     <div class="card-body">
                         <h2>Capricciosa Tradicional</h2>
-                        <p>Una receta abundante y clásica con salsa de tomate, mozzarella, jamón cocido artesanal,
-                            champiñones frescos, corazones de alcachofa y aceitunas negras.</p>
-                        <a href="menu.html?pizza=Capricciosa%20Tradicional" class="btn-pedir">¡Pídelo Ya!</a>
+                        <div class="card-body-oculto">
+                            <p>Una receta abundante y clásica con salsa de tomate, mozzarella, jamón cocido artesanal,
+                                champiñones frescos, corazones de alcachofa y aceitunas negras.</p>
+                            <a href="menu.html?pizza=Capricciosa%20Tradicional" class="btn-pedir">¡Pídelo Ya!</a>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -376,32 +428,47 @@
 
     <footer class="footer-pizzeria">
         <div class="footer-contenedor">
-
             <div class="footer-col">
                 <h3>FNAF <span>Pizzería</span></h3>
                 <p>Recetas tradicionales horneadas con dedicación, masa madre de lenta fermentación e ingredientes
                     seleccionados.</p>
+
+                <div class="footer-redes">
+                    <a href="https://wa.me/573043221861" target="_blank" aria-label="WhatsApp" class="red-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="#" target="_blank" aria-label="Instagram" class="red-btn instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" target="_blank" aria-label="Facebook" class="red-btn facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" target="_blank" aria-label="TikTok" class="red-btn tiktok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
             </div>
 
             <div class="footer-col">
                 <h4>Navegación</h4>
                 <ul>
-                    <li><a href="#home">Inicio</a></li>
-                    <li><a href="#menu">Menú</a></li>
-                    <li><a href="#combos">Combos</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="menu.html">Menú</a></li>
+                    <li><a href="index.html#combos">Combos</a></li>
+                    <li><a href="index.html#nosotros">Nosotros</a></li>
                     <li><a href="#faq">FAQ</a></li>
-
                 </ul>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-contacto">
                 <h4>Horarios y Contacto</h4>
-                <p>Barranquilla, Colombia</p>
-                <p>Mar - Dom: 12:00 PM - 10:30 PM</p>
-                <p>+57 300 000 0000</p>
+                <p><i class="fa-solid fa-location-dot"></i> Barranquilla, Colombia</p>
+                <p><i class="fa-regular fa-clock"></i> Mar - Dom: 12:00 PM - 10:30 PM</p>
+                <p><i class="fa-solid fa-phone"></i> +57 304 322 1861</p>
+                <a href="https://wa.me/573043221861" target="_blank" class="btn-footer-wa">
+                    <i class="fa-brands fa-whatsapp"></i> Escríbenos directo
+                </a>
             </div>
-
         </div>
 
         <div class="footer-bottom">
@@ -423,47 +490,85 @@
                 <button type="button" id="btn-cerrar-carrito" class="carrito-cerrar">&times;</button>
             </div>
 
-            <!-- Lista dinámica de productos agregados -->
-            <div id="carrito-lista" class="carrito-lista">
-                <p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>
+            <!-- PESTAÑAS DEL CARRITO -->
+            <div class="carrito-tabs">
+                <button type="button" class="carrito-tab active" data-vista="actual">Tu Pedido</button>
+                <button type="button" class="carrito-tab" data-vista="recientes">Recientes (<span
+                        id="historial-contador">0</span>)</button>
             </div>
 
-            <!-- Resumen y formulario rápido de cierre -->
-            <div id="carrito-footer" class="carrito-footer" style="display: none;">
-                <div class="carrito-desglose">
-                    <div class="carrito-sub-fila">
-                        <span>Subtotal:</span>
-                        <span id="carrito-subtotal">$0</span>
-                    </div>
-                    <div class="carrito-sub-fila">
-                        <span>Domicilio <small id="domicilio-nota">(Gratis desde $60.000)</small>:</span>
-                        <strong id="carrito-domicilio">$5.000</strong>
-                    </div>
-                    <div class="carrito-total-fila">
-                        <span>Total a pagar:</span>
-                        <strong id="carrito-total">$0</strong>
-                    </div>
+            <!-- VISTA 1: TU PEDIDO ACTUAL -->
+            <div id="vista-carrito-actual" class="carrito-vista">
+                <div id="carrito-lista" class="carrito-lista">
+                    <p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>
                 </div>
 
-                <input type="text" id="cliente-nombre" class="carrito-input" placeholder="Tu nombre completo" required>
-                <input type="text" id="cliente-direccion" class="carrito-input"
-                    placeholder="Dirección de entrega en Barranquilla" required>
-                <select id="cliente-pago" class="carrito-input">
-                    <option value="Efectivo">Pago en Efectivo</option>
-                    <option value="Nequi">Transferencia Nequi</option>
-                    <option value="Daviplata">Transferencia Daviplata</option>
-                    <option value="Datáfono">Tarjeta (Datáfono)</option>
-                </select>
+                <div id="carrito-footer" class="carrito-footer" style="display: none;">
+                    <div class="carrito-desglose">
+                        <div class="carrito-sub-fila">
+                            <span>Subtotal:</span>
+                            <span id="carrito-subtotal">$0</span>
+                        </div>
+                        <div class="carrito-sub-fila">
+                            <span>Domicilio <small id="domicilio-nota">(Gratis desde $60.000)</small>:</span>
+                            <strong id="carrito-domicilio">$5.000</strong>
+                        </div>
+                        <div class="carrito-total-fila">
+                            <span>Total a pagar:</span>
+                            <strong id="carrito-total">$0</strong>
+                        </div>
+                    </div>
 
-                <button type="button" id="btn-finalizar-compra" class="btn-pedir carrito-btn-finalizar">
-                    Confirmar Pedido
-                </button>
+                    <input type="text" id="cliente-nombre" class="carrito-input" placeholder="Tu nombre completo"
+                        required>
+                    <input type="text" id="cliente-direccion" class="carrito-input"
+                        placeholder="Dirección de entrega en Barranquilla" required>
+                    <select id="cliente-pago" class="carrito-input">
+                        <option value="Efectivo">Pago en Efectivo</option>
+                        <option value="Nequi">Transferencia Nequi</option>
+                        <option value="Daviplata">Transferencia Daviplata</option>
+                        <option value="Datáfono">Tarjeta (Datáfono)</option>
+                    </select>
+
+                    <button type="button" id="btn-finalizar-compra" class="btn-pedir carrito-btn-finalizar">
+                        Confirmar Pedido
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA 2: PEDIDOS RECIENTES -->
+            <div id="vista-carrito-recientes" class="carrito-vista" style="display: none;">
+                <div id="historial-lista" class="carrito-lista">
+                    <p class="carrito-vacio">Todavía no tienes pedidos recientes.</p>
+                </div>
             </div>
         </aside>
     </div>
 
     <div id="toast-container" class="toast-container"></div>
 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tarjetasPizza = document.querySelectorAll('.pizza-split-card');
+
+            tarjetasPizza.forEach(tarjeta => {
+                tarjeta.addEventListener('click', (e) => {
+                    // Si toca el botón "¡Pídelo Ya!", deja que navegue normal al menú
+                    if (e.target.closest('.btn-pedir')) return;
+
+                    const estabaAbierta = tarjeta.classList.contains('abierta');
+
+                    // Cierra las demás para mantener el diseño limpio
+                    tarjetasPizza.forEach(t => t.classList.remove('abierta'));
+
+                    if (!estabaAbierta) {
+                        tarjeta.classList.add('abierta');
+                    }
+                });
+            });
+        });
+    </script>
     <script src="js/index.js"></script>
     <script src="js/carrito.js"></script>
 

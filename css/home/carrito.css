@@ -230,6 +230,139 @@
   margin-top: 4px;
 }
 
+/* ================= PESTAÑAS Y PEDIDOS RECIENTES ================= */
+.carrito-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--azul-oscuro);
+  padding: 6px;
+  gap: 6px;
+}
+
+.carrito-tab {
+  background: transparent;
+  border: none;
+  color: var(--crema-vintage);
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: all 0.2s ease;
+}
+
+.carrito-tab.active {
+  background-color: var(--amarillo-mostaza);
+  color: var(--azul-oscuro);
+  opacity: 1;
+}
+
+.carrito-vista {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.historial-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--azul-pizarra);
+  box-shadow: 0 4px 10px rgba(20, 54, 74, 0.08);
+  font-size: 0.85rem;
+  color: var(--azul-oscuro);
+}
+
+.historial-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.historial-orden {
+  background-color: var(--amarillo-mostaza);
+  color: var(--azul-oscuro);
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+}
+
+.historial-fecha {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.historial-items {
+  margin: 8px 0;
+  padding: 8px 0;
+  border-top: 1px dashed rgba(20, 54, 74, 0.15);
+  border-bottom: 1px dashed rgba(20, 54, 74, 0.15);
+  line-height: 1.5;
+}
+
+.historial-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.historial-total {
+  font-weight: 800;
+  color: var(--rojo-retro);
+  font-size: 0.98rem;
+}
+
+.btn-reordenar {
+  background-color: var(--azul-pizarra);
+  color: var(--crema-vintage);
+  border: none;
+  border-radius: 50px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-reordenar:hover {
+  background-color: var(--rojo-retro);
+}
+
+/* ================= ESTADO VACÍO DEL CARRITO ================= */
+.carrito-vacio-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  gap: 14px;
+}
+
+.carrito-vacio-icono {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.carrito-vacio-box .carrito-vacio {
+  margin: 0;
+  padding: 0;
+}
+
+.btn-pide-ahora-vacio {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 0 var(--borde-oscuro);
+}
+
 /* ================= ANIMACIÓN BOTÓN CARRITO FLOTANTE ================= */
 @keyframes reboteCarrito {
   0% { transform: scale(1) rotate(0deg); }

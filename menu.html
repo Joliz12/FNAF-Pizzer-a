@@ -7,10 +7,13 @@
     <title>FNAF Pizzería | Recetas Tradicionales</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
 </head>
 
 <body>
@@ -33,16 +36,12 @@
             <nav class="nav-menu" id="nav-menu">
                 <ul class="nav-links">
                     <li><a href="index.html">Inicio</a></li>
-                    <li><a href="index.html#combos">Combos</a></li>
                     <li><a href="index.html#nosotros">Nosotros</a></li>
                     <li><a href="menu.html#faq">FAQ</a></li>
-
                 </ul>
             </nav>
-
         </div>
     </header>
-
 
     <!-- BANNER CABECERA DEL MENÚ -->
     <section class="menu-hero">
@@ -60,10 +59,21 @@
         </div>
     </section>
 
+    <!-- BUSCADOR FLOTANTE ENTRE EL HEADER Y EL CATÁLOGO -->
+    <div class="buscador-menu-wrapper">
+        <div class="buscador-caja">
+            <span class="buscador-icono">🔍</span>
+            <input type="text" id="input-buscador-menu"
+                placeholder="Buscar pizza, pasta o ingrediente (ej. trufa, salami, queso)..." autocomplete="off">
+            <button type="button" id="btn-limpiar-busqueda" class="btn-limpiar-busqueda" title="Limpiar búsqueda"
+                style="display: none;">✕</button>
+        </div>
+        <p id="contador-resultados-menu" class="contador-resultados-menu"></p>
+    </div>
+
     <!-- CATÁLOGO DE PLATOS -->
     <main class="menu-catalogo">
         <div class="menu-grid">
-
             <!-- PIZZAS -->
             <article class="menu-item" data-categoria="pizzas">
                 <div class="menu-item-img">
@@ -205,6 +215,7 @@
                 </div>
             </article>
 
+            <!-- LAZAÑAS Y ENSALADAS -->
             <article class="menu-item" data-categoria="lazañas">
                 <div class="menu-item-img">
                     <img src="https://res.cloudinary.com/d1yp5lbi/image/upload/v1797002557/images.jpg"
@@ -244,19 +255,22 @@
                     <a href="#" class="btn-pedir">Pedir</a>
                 </div>
             </article>
-
         </div>
+
+        <p id="mensaje-sin-resultados" class="carrito-vacio" style="display: none; padding: 40px 20px;">
+            No encontramos platos con ese ingrediente. ¡Prueba con otro!
+        </p>
     </main>
 
     <section id="faq" class="seccion-faq">
         <div class="faq-contenedor">
             <div class="faq-header">
-                <span class="subtitulo-retro">Guía del Catálogo</span>
+                <span class="subtitulo-retro">Dudas Comunes</span>
                 <h2>Preguntas Frecuentes del Menú</h2>
             </div>
 
             <div class="faq-accordion">
-                <details open>
+                <details>
                     <summary>¿Puedo pedir una pizza mitad y mitad con dos sabores distintos?</summary>
                     <p>Sí, en nuestras presentaciones <strong>Mediana</strong> (6 porciones) y <strong>Familiar</strong>
                         (8 porciones) puedes combinar dos especialidades artesanales al mismo valor de la pizza de mayor
@@ -294,6 +308,21 @@
                 <h3>FNAF <span>Pizzería</span></h3>
                 <p>Recetas tradicionales horneadas con dedicación, masa madre de lenta fermentación e ingredientes
                     seleccionados.</p>
+
+                <div class="footer-redes">
+                    <a href="https://wa.me/573043221861" target="_blank" aria-label="WhatsApp" class="red-btn whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="#" target="_blank" aria-label="Instagram" class="red-btn instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" target="_blank" aria-label="Facebook" class="red-btn facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" target="_blank" aria-label="TikTok" class="red-btn tiktok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
             </div>
 
             <div class="footer-col">
@@ -307,11 +336,14 @@
                 </ul>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-contacto">
                 <h4>Horarios y Contacto</h4>
-                <p>Barranquilla, Colombia</p>
-                <p>Mar - Dom: 12:00 PM - 10:30 PM</p>
-                <p>+57 300 000 0000</p>
+                <p><i class="fa-solid fa-location-dot"></i> Barranquilla, Colombia</p>
+                <p><i class="fa-regular fa-clock"></i> Mar - Dom: 12:00 PM - 10:30 PM</p>
+                <p><i class="fa-solid fa-phone"></i> +57 304 322 1861</p>
+                <a href="https://wa.me/573043221861" target="_blank" class="btn-footer-wa">
+                    <i class="fa-brands fa-whatsapp"></i> Escríbenos directo
+                </a>
             </div>
         </div>
 
@@ -321,6 +353,7 @@
         </div>
     </footer>
 
+    <!-- MODAL DE PERSONALIZACIÓN DEL PEDIDO -->
     <div id="modal-pedido" class="modal-overlay">
         <div class="modal-caja">
             <button type="button" id="cerrar-modal" class="modal-cerrar">&times;</button>
@@ -403,11 +436,12 @@
                             Agregar al Pedido
                         </button>
                     </div>
-
                 </div>
             </div>
         </div>
-    </div> <!-- BOTÓN FLOTANTE DEL CARRITO -->
+    </div>
+
+    <!-- BOTÓN FLOTANTE DEL CARRITO -->
     <button type="button" id="btn-abrir-carrito" class="carrito-flotante" aria-label="Ver carrito">
         🛒 <span id="carrito-contador" class="carrito-badge">0</span>
     </button>
@@ -420,31 +454,57 @@
                 <button type="button" id="btn-cerrar-carrito" class="carrito-cerrar">&times;</button>
             </div>
 
-            <!-- Lista dinámica de productos agregados -->
-            <div id="carrito-lista" class="carrito-lista">
-                <p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>
+            <!-- PESTAÑAS DEL CARRITO -->
+            <div class="carrito-tabs">
+                <button type="button" class="carrito-tab active" data-vista="actual">Tu Pedido</button>
+                <button type="button" class="carrito-tab" data-vista="recientes">Recientes (<span
+                        id="historial-contador">0</span>)</button>
             </div>
 
-            <!-- Resumen y formulario rápido de cierre -->
-            <div id="carrito-footer" class="carrito-footer" style="display: none;">
-                <div class="carrito-total-fila">
-                    <span>Total a pagar:</span>
-                    <strong id="carrito-total">$0</strong>
+            <!-- VISTA 1: TU PEDIDO ACTUAL -->
+            <div id="vista-carrito-actual" class="carrito-vista">
+                <div id="carrito-lista" class="carrito-lista">
+                    <p class="carrito-vacio">Aún no has agregado productos a tu pedido.</p>
                 </div>
 
-                <input type="text" id="cliente-nombre" class="carrito-input" placeholder="Tu nombre completo" required>
-                <input type="text" id="cliente-direccion" class="carrito-input"
-                    placeholder="Dirección de entrega en Barranquilla" required>
-                <select id="cliente-pago" class="carrito-input">
-                    <option value="Efectivo">Pago en Efectivo</option>
-                    <option value="Nequi">Transferencia Nequi</option>
-                    <option value="Daviplata">Transferencia Daviplata</option>
-                    <option value="Datáfono">Tarjeta (Datáfono)</option>
-                </select>
+                <div id="carrito-footer" class="carrito-footer" style="display: none;">
+                    <div class="carrito-desglose">
+                        <div class="carrito-sub-fila">
+                            <span>Subtotal:</span>
+                            <span id="carrito-subtotal">$0</span>
+                        </div>
+                        <div class="carrito-sub-fila">
+                            <span>Domicilio <small id="domicilio-nota">(Gratis desde $60.000)</small>:</span>
+                            <strong id="carrito-domicilio">$5.000</strong>
+                        </div>
+                        <div class="carrito-total-fila">
+                            <span>Total a pagar:</span>
+                            <strong id="carrito-total">$0</strong>
+                        </div>
+                    </div>
 
-                <button type="button" id="btn-finalizar-compra" class="btn-pedir carrito-btn-finalizar">
-                    Confirmar Pedido
-                </button>
+                    <input type="text" id="cliente-nombre" class="carrito-input" placeholder="Tu nombre completo"
+                        required>
+                    <input type="text" id="cliente-direccion" class="carrito-input"
+                        placeholder="Dirección de entrega en Barranquilla" required>
+                    <select id="cliente-pago" class="carrito-input">
+                        <option value="Efectivo">Pago en Efectivo</option>
+                        <option value="Nequi">Transferencia Nequi</option>
+                        <option value="Daviplata">Transferencia Daviplata</option>
+                        <option value="Datáfono">Tarjeta (Datáfono)</option>
+                    </select>
+
+                    <button type="button" id="btn-finalizar-compra" class="btn-pedir carrito-btn-finalizar">
+                        Confirmar Pedido
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA 2: PEDIDOS RECIENTES -->
+            <div id="vista-carrito-recientes" class="carrito-vista" style="display: none;">
+                <div id="historial-lista" class="carrito-lista">
+                    <p class="carrito-vacio">Todavía no tienes pedidos recientes.</p>
+                </div>
             </div>
         </aside>
     </div>
